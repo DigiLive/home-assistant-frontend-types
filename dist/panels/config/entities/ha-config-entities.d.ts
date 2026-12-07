@@ -7,6 +7,7 @@ import "../../../components/ha-button";
 import "../../../components/ha-dropdown";
 import "../../../components/ha-dropdown-item";
 import "../../../components/ha-entity-id-icon";
+import "../../../components/ha-filter-device-classes";
 import "../../../components/ha-filter-devices";
 import "../../../components/ha-filter-domains";
 import "../../../components/ha-filter-floor-areas";
@@ -38,6 +39,7 @@ export interface EntityRow extends StateEntity {
     status: string | undefined;
     area?: string;
     device?: string;
+    device_class: string | null;
     device_full?: string;
     localized_platform: string;
     domain: string;
@@ -76,6 +78,8 @@ export declare class HaConfigEntities extends LitElement {
     private _filterParams;
     connectedCallback(): void;
     disconnectedCallback(): void;
+    private _getDeviceClass;
+    private _getDeviceClassName;
     private _states;
     private _columns;
     private _filteredEntitiesAndDomains;

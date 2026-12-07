@@ -83,6 +83,7 @@ export declare class HaConfigDevicePage extends LitElement {
     private _getDeleteActions;
     private _getDeviceActions;
     private _getDeviceAlerts;
+    private _showBatteryMoreInfo;
     private _computeEntityName;
     private _onImageLoad;
     private _onImageError;

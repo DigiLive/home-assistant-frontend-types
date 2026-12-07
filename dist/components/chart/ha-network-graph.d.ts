@@ -15,9 +15,13 @@ export interface NetworkNode {
         color?: string;
         borderColor?: string;
         borderWidth?: number;
+        opacity?: number;
     };
     label?: {
-        position: "left" | "right" | "top" | "bottom";
+        position?: "left" | "right" | "top" | "bottom";
+        show?: boolean;
+        fontWeight?: "normal" | "bold";
+        fontSize?: number;
     };
     fixed?: boolean;
     /**
@@ -36,6 +40,7 @@ export interface NetworkLink {
         width?: number;
         color?: string;
         type?: "solid" | "dashed" | "dotted";
+        opacity?: number;
     };
     symbolSize?: number | number[];
     symbol?: string;
@@ -74,6 +79,11 @@ export declare class HaNetworkGraph extends LitElement {
     private _physicsEnabled?;
     private _showLabels;
     private _nodePositions;
+    private _pinnedNodes;
+    private _hiddenCategories;
+    private _dragNode?;
+    private _dragMoved;
+    private _dragTarget?;
     private _followSelectedNode;
     private _followedChart?;
     private _baseChart?;
@@ -84,12 +94,22 @@ export declare class HaNetworkGraph extends LitElement {
     protected updated(changedProperties: PropertyValues<this>): void;
     private _nodeMatchesFilter;
     private _getSeries;
+    private _fewVisibleNodes;
     private _getSeriesData;
     private _getPositionedNodes;
     private _positionNodeNeighbors;
     private _applyHighlighting;
     private _emphasisGuardHandler?;
     private _updateMouseoverHandler;
+    private _handleChartSetup;
+    private _handleLegendChange;
+    private _setHiddenCategories;
+    private _handleNodeMouseDown;
+    private _handleDragStart;
+    private _handleNodeDrag;
+    private _handleDrag;
+    private _handleDragEnd;
+    private _pinNodeInChart;
     private _updateFollowing;
     private _stopFollowing;
     private _handleGraphRoam;
@@ -98,6 +118,7 @@ export declare class HaNetworkGraph extends LitElement {
     private _togglePhysics;
     private _toggleLabels;
     private _saveNodePositions;
+    private _getGraphSeries;
     static styles: import("lit").CSSResult;
 }
 declare global {

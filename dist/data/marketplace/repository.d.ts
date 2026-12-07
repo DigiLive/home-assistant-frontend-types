@@ -18,6 +18,7 @@ export interface RepositoryBase {
     id: string;
     installed_version: string;
     installed: boolean;
+    integration_categories?: string[];
     last_updated: string | number;
     local_path: string;
     name: string;

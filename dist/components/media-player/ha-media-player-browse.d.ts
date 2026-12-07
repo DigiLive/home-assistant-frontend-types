@@ -8,15 +8,15 @@ import "../ha-card";
 import "../ha-dropdown";
 import "../ha-dropdown-item";
 import "../ha-icon-button";
-import "../ha-list";
-import "../ha-list-item";
-import "../input/ha-input-search";
-import "./ha-media-browser-thumbnail";
 import "../ha-spinner";
 import "../ha-svg-icon";
 import "../ha-tooltip";
+import "../input/ha-input-search";
+import "../list/ha-list-virtualized";
 import "./ha-browse-media-manual";
 import "./ha-browse-media-tts";
+import "./ha-media-browser-thumbnail";
+import "./ha-media-player-browse-list-item";
 declare global {
     interface HASSDomEvents {
         "media-picked": MediaPickedEvent;
@@ -60,6 +60,8 @@ export declare class HaMediaPlayerBrowse extends LitElement {
     private _header?;
     private _content?;
     private _virtualizer?;
+    private _list?;
+    private _listScroller?;
     private _observed;
     private _headerOffsetHeight;
     private _resizeObserver?;
@@ -100,6 +102,8 @@ export declare class HaMediaPlayerBrowse extends LitElement {
     private _renderError;
     private _setHeaderHeight;
     private _animateHeaderHeight;
+    private _observeListScroll;
+    private _listScrolled;
     private _scroll;
     static get styles(): CSSResultGroup;
 }

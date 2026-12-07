@@ -39,6 +39,7 @@ import "./types/ha-automation-trigger-time";
 import "./types/ha-automation-trigger-time_pattern";
 import "./types/ha-automation-trigger-webhook";
 import "./types/ha-automation-trigger-zone";
+import { AutomationPathController } from "../automation-path";
 export interface TriggerElement extends LitElement {
     trigger: Trigger;
 }
@@ -50,10 +51,11 @@ export default class HaAutomationTriggerRow extends LitElement {
     disabled: boolean;
     first?: boolean;
     last?: boolean;
-    index?: number;
+    index: number;
     highlight?: boolean;
     optionsInSidebar: boolean;
     sortSelected: boolean;
+    protected readonly pathController: AutomationPathController;
     private _yamlMode;
     private _triggered;
     private _selected;

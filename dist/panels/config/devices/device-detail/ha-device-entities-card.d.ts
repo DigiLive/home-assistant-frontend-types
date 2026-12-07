@@ -2,8 +2,8 @@ import type { TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "../../../../components/ha-card";
 import "../../../../components/ha-icon";
-import "../../../../components/ha-list";
-import "../../../../components/ha-list-item";
+import "../../../../components/item/ha-list-item-button";
+import "../../../../components/list/ha-list-base";
 import type { HomeAssistant } from "../../../../types";
 import type { EntityRegistryStateEntry } from "../ha-config-device-page";
 export declare class HaDeviceEntitiesCard extends LitElement {

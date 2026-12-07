@@ -1,8 +1,7 @@
 import type { TemplateResult } from "lit";
 import { LitElement } from "lit";
 import type { HASSDomEvent } from "../../common/dom/fire_event";
-import "../../components/ha-switch";
-import "../../components/item/ha-row-item";
+import "../../components/item/ha-list-item-switch";
 import type { HomeAssistant } from "../../types";
 declare global {
     interface HASSDomEvents {

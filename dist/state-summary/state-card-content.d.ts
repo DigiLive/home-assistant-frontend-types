@@ -1,6 +1,5 @@
 import { LitElement } from "lit";
 import type { HassEntity } from "home-assistant-js-websocket";
-import type { HomeAssistant } from "../types";
 import "./state-card-alert";
 import "./state-card-button";
 import "./state-card-climate";
@@ -27,9 +26,10 @@ import "./state-card-update";
 import "./state-card-vacuum";
 import "./state-card-water_heater";
 declare class StateCardContent extends LitElement {
-    hass: HomeAssistant;
     stateObj: HassEntity;
     inDialog: boolean;
+    private _services?;
+    private _memberStates?;
     protected render(): any;
 }
 declare global {

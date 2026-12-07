@@ -22,8 +22,13 @@ export interface FanEntity extends HassEntityBase {
 export type FanDirection = "forward" | "reverse";
 export type FanSpeed = "off" | "low" | "medium" | "high" | "on" | `${number}`;
 export declare const FAN_SPEED_COUNT_MAX_FOR_BUTTONS = 6;
+export declare const FAN_SPEED_COUNT_MAX_FOR_DISCRETE_SPEEDS = 11;
+export type FanSpeedStyle = "buttons" | "slider";
 export declare function computeFanSpeedCount(stateObj: FanEntity): number;
 export declare function computeFanSpeeds(stateObj: FanEntity): FanSpeed[] | undefined;
+export declare const computeDefaultFanSpeedStyle: (stateObj: FanEntity) => FanSpeedStyle;
+export declare const supportsFanSpeedStyleChoice: (stateObj: FanEntity) => boolean;
+export declare const resolveFanSpeedStyle: (stateObj: FanEntity, style?: FanSpeedStyle) => FanSpeedStyle;
 export declare const isNumberedFanSpeed: (speed: FanSpeed) => speed is `${number}`;
 export declare function fanPercentageToSpeed(stateObj: FanEntity, value: number): FanSpeed;
 export declare function fanSpeedToPercentage(stateObj: FanEntity, speed: FanSpeed): number;

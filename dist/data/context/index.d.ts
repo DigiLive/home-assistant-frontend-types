@@ -19,7 +19,7 @@ export declare const registriesContext: {
  * Live map of all entity states, keyed by entity ID.
  */
 export declare const statesContext: {
-    __context__: import("home-assistant-js-websocket").HassEntities;
+    __context__: import("home-assistant-js-websocket").HassEntityStates;
 };
 /**
  * Provides the map of all available Home Assistant services, keyed by domain.

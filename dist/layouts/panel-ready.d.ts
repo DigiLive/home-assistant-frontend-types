@@ -22,5 +22,6 @@ export declare class ChildPanelReady implements ReactiveController {
 }
 export declare class PanelReady {
     ready?: Promise<void>;
+    private _resolveReady?;
     track(element: HTMLElement, waitForReady?: boolean): void;
 }

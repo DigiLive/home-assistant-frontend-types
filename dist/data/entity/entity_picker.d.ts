@@ -1,5 +1,6 @@
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { RelatedIdSets } from "../../common/search/related-context";
+import type { LocalizeFunc } from "../../common/translations/localize";
 import type { PickerComboBoxItem } from "../../components/ha-picker-combo-box";
 import type { FuseWeightedKey } from "../../resources/fuseMultiTerm";
 import type { HomeAssistant } from "../../types";
@@ -11,6 +12,14 @@ export interface EntityComboBoxItem extends PickerComboBoxItem {
 }
 export declare const entityComboBoxKeys: FuseWeightedKey[];
 export interface GetEntitiesOptions {
+    states: HomeAssistant["states"];
+    entities: HomeAssistant["entities"];
+    devices: HomeAssistant["devices"];
+    areas: HomeAssistant["areas"];
+    floors: HomeAssistant["floors"];
+    localize: LocalizeFunc;
+    language: string;
+    translationMetadata: HomeAssistant["translationMetadata"];
     includeDomains?: string[];
     excludeDomains?: string[];
     entityFilter?: HaEntityPickerEntityFilterFunc;
@@ -21,7 +30,7 @@ export interface GetEntitiesOptions {
     value?: string;
     idPrefix?: string;
 }
-export declare const getEntities: (hass: Pick<HomeAssistant, "states" | "entities" | "devices" | "areas" | "floors" | "language" | "translationMetadata" | "localize">, options?: GetEntitiesOptions) => EntityComboBoxItem[];
+export declare const getEntities: (options: GetEntitiesOptions) => EntityComboBoxItem[];
 /**
  * Annotate entity items with their closeness to the related context, so they
  * can be floated to the top. The entity itself ranks closest, then its device,

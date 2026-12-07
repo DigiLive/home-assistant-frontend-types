@@ -1,6 +1,6 @@
 import type { Connection } from "home-assistant-js-websocket";
 import type { HaDurationData } from "../components/ha-duration-input";
-import type { HomeAssistant } from "../types";
+import type { HomeAssistant, HomeAssistantApi } from "../types";
 export interface RecorderInfo {
     backlog: number;
     db_in_default_location: boolean;
@@ -102,6 +102,35 @@ declare const _statisticTypes: readonly ["change", "last_reset", "max", "mean", 
 export type StatisticsTypes = (typeof _statisticTypes)[number][];
 export type StatisticsValidationResults = Record<string, StatisticsValidationResult[]>;
 export declare const getRecorderInfo: (conn: Connection) => Promise<RecorderInfo>;
+export interface RecorderTableUsage {
+    table: string;
+    bytes: number;
+}
+export interface RecorderEntityUsage {
+    entity_id: string | null;
+    states: number;
+    states_bytes: number | null;
+    attributes_bytes: number | null;
+}
+export interface RecorderStatisticUsage {
+    statistic_id: string | null;
+    source: string | null;
+    statistics: number;
+    statistics_short_term: number;
+    statistics_bytes: number | null;
+    statistics_short_term_bytes: number | null;
+}
+export interface RecorderDatabaseUsage {
+    generated_at: string;
+    duration: number;
+    total_bytes: number;
+    free_bytes: number | null;
+    wal_bytes: number | null;
+    tables: RecorderTableUsage[] | null;
+    entities: RecorderEntityUsage[];
+    statistics: RecorderStatisticUsage[];
+}
+export declare const fetchRecorderDatabaseUsage: (api: Pick<HomeAssistantApi, "callWS">, refresh?: boolean) => Promise<RecorderDatabaseUsage>;
 export type EntityRecordingDisabler = "user";
 export interface RecorderEntityOptions {
     recording_disabled_by: EntityRecordingDisabler | null;

@@ -7,7 +7,6 @@ import "./item/ha-list-item-option";
 import "./list/ha-list-selectable";
 import "./user/ha-user-badge";
 export declare class HaFilterLogbookCauses extends LitElement {
-    private _localize;
     private _i18n;
     private _states;
     private _formatters;

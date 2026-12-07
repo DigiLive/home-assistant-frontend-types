@@ -5,6 +5,11 @@ import type { HomeAssistant } from "../../types";
 import type { LocalizeFunc } from "../../common/translations/localize";
 import "../ha-button-toggle-group";
 import "./ha-selector";
+/**
+ * A copy of the value with each choice's value under its key. A plain value,
+ * like a duration without active_choice, belongs to the active choice.
+ */
+export declare const computeChooseValues: (value: any, activeChoice: string) => Record<string, any>;
 export declare class HaChooseSelector extends LitElement {
     hass: HomeAssistant;
     selector: ChooseSelector;

@@ -4,6 +4,7 @@ import type { TimePatternTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import type { TriggerElement } from "../ha-automation-trigger-row";
 export declare class HaTimePatternTrigger extends LitElement implements TriggerElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: TimePatternTrigger;
     disabled: boolean;

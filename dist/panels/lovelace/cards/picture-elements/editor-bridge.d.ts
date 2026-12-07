@@ -1,9 +1,9 @@
 import type { PictureElementsCardConfig } from "../types";
+import type { ElementPosition } from "./movable-element";
 export declare const PICTURE_ELEMENTS_EDITOR_BRIDGE: unique symbol;
 export interface PictureElementsEditorHandlers {
     selectElement: (index: number) => void;
-    moveElement: (index: number, left: number, top: number) => void;
-    clickImage: (x: number, y: number) => void;
+    moveElement: (index: number, position: ElementPosition) => void;
 }
 export declare class PictureElementsEditorBridge extends EventTarget {
     readonly handlers: PictureElementsEditorHandlers;

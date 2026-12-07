@@ -1,5 +1,6 @@
 import type { AlarmMode } from "../../../data/alarm_control_panel";
 import type { HvacMode } from "../../../data/climate";
+import type { FanSpeedStyle } from "../../../data/fan";
 import type { OperationMode } from "../../../data/water_heater";
 import type { ForecastPrecipitationType } from "../../../data/weather";
 export type ButtonCardData = Record<string, any>;
@@ -89,6 +90,7 @@ export interface FanPresetModesCardFeatureConfig {
 }
 export interface FanSpeedCardFeatureConfig {
     type: "fan-speed";
+    style?: FanSpeedStyle;
 }
 export interface AlarmModesCardFeatureConfig {
     type: "alarm-modes";
@@ -237,6 +239,11 @@ export interface BarGaugeCardFeatureConfig {
     type: "bar-gauge";
     min?: number;
     max?: number;
+    severity?: Partial<Record<"green" | "yellow" | "red", number>>;
+    segments?: {
+        from: number;
+        color: string;
+    }[];
 }
 export type LovelaceCardFeaturePosition = "bottom" | "inline";
 export type LovelaceCardFeatureConfig = AlarmModesCardFeatureConfig | ButtonCardFeatureConfig | ClimateFanModesCardFeatureConfig | ClimateSwingModesCardFeatureConfig | ClimateSwingHorizontalModesCardFeatureConfig | ClimateHvacModesCardFeatureConfig | ClimatePresetModesCardFeatureConfig | CounterActionsCardFeatureConfig | CoverOpenCloseCardFeatureConfig | CoverPositionCardFeatureConfig | CoverPositionFavoriteCardFeatureConfig | CoverTiltFavoriteCardFeatureConfig | CoverTiltPositionCardFeatureConfig | CoverTiltCardFeatureConfig | DateSetCardFeatureConfig | FanDirectionCardFeatureConfig | FanOscillateCardFeatureConfig | FanPresetModesCardFeatureConfig | FanSpeedCardFeatureConfig | TrendGraphCardFeatureConfig | TemperatureForecastCardFeatureConfig | PrecipitationForecastCardFeatureConfig | HumidifierToggleCardFeatureConfig | HumidifierModesCardFeatureConfig | LawnMowerCommandsCardFeatureConfig | LightBrightnessCardFeatureConfig | LightColorCardFeatureConfig | LightColorTempCardFeatureConfig | LightColorFavoritesCardFeatureConfig | LightEffectCardFeatureConfig | LockCommandsCardFeatureConfig | LockOpenDoorCardFeatureConfig | MediaPlayerPlaybackCardFeatureConfig | MediaPlayerSoundModeCardFeatureConfig | MediaPlayerSourceCardFeatureConfig | MediaPlayerVolumeButtonsCardFeatureConfig | MediaPlayerVolumeSliderCardFeatureConfig | NumericInputCardFeatureConfig | SelectOptionsCardFeatureConfig | TrendGraphCardFeatureConfig | TargetHumidityCardFeatureConfig | TargetTemperatureCardFeatureConfig | TimerActionsCardFeatureConfig | TimerPresetsCardFeatureConfig | ToggleCardFeatureConfig | UpdateActionsCardFeatureConfig | VacuumCommandsCardFeatureConfig | VacuumFanSpeedCardFeatureConfig | ValveOpenCloseCardFeatureConfig | ValvePositionFavoriteCardFeatureConfig | ValvePositionCardFeatureConfig | WaterHeaterOperationModesCardFeatureConfig | AreaControlsCardFeatureConfig | BarGaugeCardFeatureConfig;

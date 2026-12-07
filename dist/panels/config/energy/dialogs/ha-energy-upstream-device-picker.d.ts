@@ -5,9 +5,7 @@ import "../../../../components/ha-generic-picker";
 import "../../../../components/ha-svg-icon";
 import type { DeviceConsumptionEnergyPreference } from "../../../../data/energy";
 import { type StatisticsMetaData } from "../../../../data/recorder";
-import type { HomeAssistant } from "../../../../types";
 export declare class HaEnergyUpstreamDevicePicker extends LitElement {
-    hass: HomeAssistant;
     value?: string;
     label?: string;
     helper?: string;
@@ -16,6 +14,10 @@ export declare class HaEnergyUpstreamDevicePicker extends LitElement {
     possibleParents: DeviceConsumptionEnergyPreference[];
     devices: DeviceConsumptionEnergyPreference[];
     statsMetadata?: Record<string, StatisticsMetaData>;
+    private _states;
+    private _registries;
+    private _formatEntityName;
+    private _localize;
     private _ambiguousStatisticIds;
     private _computeItem;
     private _items;

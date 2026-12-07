@@ -1,9 +1,11 @@
-import Spinner from "@home-assistant/webawesome/dist/components/spinner/spinner";
-import type { CSSResultGroup, PropertyValues } from "lit";
-export declare class HaSpinner extends Spinner {
-    size?: "tiny" | "small" | "medium" | "large";
-    protected updated(changedProps: PropertyValues<this>): void;
-    static get styles(): CSSResultGroup;
+import { HacSpinner } from "@home-assistant/components/spinner/scoped";
+/**
+ * `hac-spinner` under its existing name, named with the translated "Loading"
+ * by default. Takes the same `size` and `--ha-spinner-*` variables as before.
+ */
+export declare class HaSpinner extends HacSpinner {
+    private _localize?;
+    protected defaultLabel(): string;
 }
 declare global {
     interface HTMLElementTagNameMap {

@@ -9,7 +9,6 @@ import "./input/ha-input-search";
 import "./item/ha-list-item-option";
 import "./list/ha-list-selectable";
 export declare class HaFilterEntityTypes extends LitElement {
-    private _localize;
     private _states;
     private _i18n;
     value?: string[];

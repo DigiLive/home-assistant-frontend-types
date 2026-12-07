@@ -83,6 +83,12 @@ export declare const searchMediaPlayer: (callWS: HomeAssistant["callWS"], entity
 export declare const getCurrentProgress: (stateObj: MediaPlayerEntity) => number;
 export declare const computeMediaDescription: (stateObj: MediaPlayerEntity) => string;
 export declare const computeMediaControls: (stateObj: MediaPlayerEntity, useExtendedControls?: boolean) => ControlButton[] | undefined;
+/**
+ * Removes stop when play or pause is available, as stop is then only shown as
+ * a secondary control in the more-info dialog. Assumed state players keep
+ * play, pause and stop together as main controls.
+ */
+export declare const removeSecondaryStopControl: (stateObj: MediaPlayerEntity, controls: ControlButton[] | undefined) => ControlButton[] | undefined;
 export declare const formatMediaTime: (seconds: number | undefined) => string;
 export declare const cleanupMediaTitle: (title?: string) => string | undefined;
 /**

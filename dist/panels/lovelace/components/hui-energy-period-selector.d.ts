@@ -14,6 +14,7 @@ export declare class HuiEnergyPeriodSelector extends LitElement {
     narrow?: boolean;
     fixed?: boolean;
     allowCompare: boolean;
+    showCombineSources: boolean;
     verticalOpeningDirection?: VerticalOpeningDirection;
     openingDirection?: OpeningDirection;
     private _i18n;
@@ -24,8 +25,12 @@ export declare class HuiEnergyPeriodSelector extends LitElement {
     _endDate?: Date;
     private _ranges;
     private _compare;
+    private _combineSources?;
+    private _hasCombinableSources;
     private _collapseButtons;
     private _loading;
+    private _loadingLeaving;
+    private _loadingIndicator?;
     private _loadingTimer?;
     private _resizeObserver?;
     private _energyCollection;
@@ -50,8 +55,14 @@ export declare class HuiEnergyPeriodSelector extends LitElement {
     private _updateDates;
     private _handleDatepickerToggle;
     private _toggleCompare;
+    private _showCombineSources;
+    private _applyDefaultCombineSources;
+    private _toggleCombineSources;
     private _downloadData;
     private _scheduleLoadingIndicator;
+    private _removeLoadingIndicatorWithoutTransition;
+    private _loadingTransitionDone;
+    private _removeIdleLoadingIndicator;
     private _getDatePickerPlacement;
     static styles: import("lit").CSSResult;
 }

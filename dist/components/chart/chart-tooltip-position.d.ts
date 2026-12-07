@@ -13,3 +13,12 @@ export declare const sideTooltipPosition: TooltipPositionCallback;
  * For item-trigger tooltips where the cursor's row is what the tooltip shows.
  */
 export declare const itemTooltipPosition: TooltipPositionCallback;
+export declare const WINDOW_MARGIN_PX = 8;
+/**
+ * ECharts' default placement (or the chart-confined one), moved into the
+ * window when it would leave it. The other side of the cursor is tried before
+ * clamping, below first vertically. A tooltip taller than the window starts at
+ * its top. A confined tooltip stays in the chart, leaving it only as far as the
+ * window needs.
+ */
+export declare const windowTooltipPosition: (getChartRect: () => DOMRect | undefined, confine: boolean) => TooltipPositionCallback;

@@ -2,13 +2,14 @@ import type { CSSResultGroup } from "lit";
 import { LitElement, nothing } from "lit";
 import "../../../../components/ha-alert";
 import "../../../../components/ha-button";
-import "../../../../components/ha-icon";
+import "../../../../components/ha-dialog";
 import "../../../../components/ha-dialog-footer";
-import "../../../../components/ha-list";
-import "../../../../components/ha-radio-list-item";
+import "../../../../components/ha-icon";
 import "../../../../components/ha-select";
 import "../../../../components/ha-spinner";
-import "../../../../components/ha-dialog";
+import "../../../../components/ha-svg-icon";
+import "../../../../components/item/ha-list-item-option";
+import "../../../../components/list/ha-list-selectable";
 import type { HomeAssistant } from "../../../../types";
 import type { SelectViewDialogParams } from "./show-select-view-dialog";
 declare global {

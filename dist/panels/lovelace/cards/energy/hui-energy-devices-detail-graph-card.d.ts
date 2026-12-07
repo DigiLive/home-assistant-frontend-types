@@ -29,6 +29,7 @@ export declare class HuiEnergyDevicesDetailGraphCard extends LitElement implemen
     setConfig(config: EnergyDevicesDetailGraphCardConfig): void;
     protected willUpdate(changedProps: PropertyValues): void;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
+    private _formatOtherDevices;
     private _formatTotal;
     private _datasetHidden;
     private _datasetUnhidden;

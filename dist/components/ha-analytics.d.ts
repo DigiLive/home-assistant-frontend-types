@@ -1,9 +1,8 @@
 import type { CSSResultGroup, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import type { Analytics, AnalyticsPreferences } from "../data/analytics";
-import "./ha-switch";
 import "./ha-tooltip";
-import "./item/ha-row-item";
+import "./item/ha-list-item-switch";
 declare global {
     interface HASSDomEvents {
         "analytics-preferences-changed": {

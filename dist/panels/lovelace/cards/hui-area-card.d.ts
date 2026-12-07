@@ -45,6 +45,15 @@ export declare class HuiAreaCard extends LitElement implements LovelaceCard {
     private _groupedBinarySensorEntityIds;
     private _getCameraEntity;
     private _domainEntityIds;
+    /**
+     * Entities in the area that can supply a sensor value through an attribute
+     * (see SENSOR_ATTRIBUTE_SOURCES), grouped by the sensor class they supply.
+     *
+     * @returns Map of sensor class to entity IDs, e.g.
+     *   { "temperature" => ["climate.living_room"],
+     *     "humidity" => ["climate.living_room", "humidifier.bedroom"] }
+     */
+    private _attributeSourceEntityIds;
     private _computeActiveAlertStates;
     private _renderAlertSensorBadge;
     private _renderAlertSensors;

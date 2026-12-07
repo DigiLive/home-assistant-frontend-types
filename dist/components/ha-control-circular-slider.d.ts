@@ -52,6 +52,8 @@ export declare class HaControlCircularSlider extends LitElement {
     connectedCallback(): void;
     disconnectedCallback(): void;
     private _managers;
+    private _lastChanging?;
+    private _keyboardChanging;
     private _getPercentageFromEvent;
     private _slider;
     private _interactions?;
@@ -62,6 +64,7 @@ export declare class HaControlCircularSlider extends LitElement {
     private get _tenPercentStep();
     private _handleKeyDown;
     private _handleKeyUp;
+    private _endKeyboardChange;
     private _destroyListeners;
     private _strokeCircleDashArc;
     private _strokeDashArc;

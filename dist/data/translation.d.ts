@@ -48,7 +48,7 @@ declare global {
         language: FrontendLocaleData;
     }
 }
-export type TranslationCategory = "title" | "state" | "entity" | "entity_component" | "exceptions" | "config" | "config_subentries" | "config_panel" | "options" | "device_automation" | "mfa_setup" | "system_health" | "application_credentials" | "issues" | "preview_features" | "selector" | "services" | "triggers" | "conditions";
+export type TranslationCategory = "title" | "state" | "entity" | "entity_component" | "exceptions" | "config" | "config_subentries" | "config_panel" | "options" | "device_automation" | "mfa_setup" | "system_health" | "application_credentials" | "issues" | "preview_features" | "selector" | "services" | "triggers" | "conditions" | "integration_category";
 export declare const subscribeTranslationPreferences: (hass: HomeAssistant, callback: (data: {
     value: FrontendLocaleData | null;
 }) => void) => Promise<() => Promise<void>>;

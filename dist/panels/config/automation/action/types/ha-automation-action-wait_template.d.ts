@@ -4,6 +4,7 @@ import type { HomeAssistant } from "../../../../../types";
 import type { ActionElement } from "../ha-automation-action-row";
 import "../../../../../components/ha-form/ha-form";
 export declare class HaWaitAction extends LitElement implements ActionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     action: WaitAction;
     disabled: boolean;

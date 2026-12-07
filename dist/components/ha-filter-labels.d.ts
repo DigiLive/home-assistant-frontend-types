@@ -1,18 +1,18 @@
 import type { CSSResultGroup } from "lit";
 import { LitElement } from "lit";
-import "./ha-check-list-item";
 import "./ha-expansion-panel";
 import "./ha-icon";
 import "./ha-icon-button";
 import "./ha-label";
-import "./ha-list";
-import "./ha-list-item";
 import "./input/ha-input-search";
+import "./item/ha-list-item-button";
+import "./item/ha-list-item-option";
+import "./list/ha-list-base";
+import "./list/ha-list-selectable";
 export declare class HaFilterLabels extends LitElement {
     value?: string[];
     narrow: boolean;
     expanded: boolean;
-    private _localize;
     private _i18n;
     private _labels?;
     private _filter?;
@@ -23,7 +23,7 @@ export declare class HaFilterLabels extends LitElement {
     private _manageLabels;
     private _expandedChanged;
     private _handleSearchChange;
-    private _labelSelected;
+    private _handleItemToggled;
     private _clearFilter;
     static get styles(): CSSResultGroup;
 }

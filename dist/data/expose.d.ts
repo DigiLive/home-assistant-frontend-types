@@ -11,7 +11,7 @@ export declare const voiceAssistants: {
     };
     readonly "cloud.google_assistant": {
         readonly domain: "google_assistant";
-        readonly name: "Google Assistant";
+        readonly name: "Google Home";
     };
 };
 export interface ExposeEntitySettings {

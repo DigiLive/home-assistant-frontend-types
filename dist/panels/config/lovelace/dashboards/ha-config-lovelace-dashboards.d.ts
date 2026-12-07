@@ -41,6 +41,7 @@ export declare class HaConfigLovelaceDashboards extends LitElement {
     private _handleEditPanel;
     private _handleSetAsDefault;
     private _handleDelete;
+    private _handleDuplicate;
     private _addDashboard;
     private _openDetailDialog;
     private _collectTakenDashboardUrlPaths;

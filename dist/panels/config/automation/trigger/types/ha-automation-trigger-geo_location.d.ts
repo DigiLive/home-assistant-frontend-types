@@ -3,6 +3,7 @@ import { LitElement } from "lit";
 import type { GeoLocationTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 export declare class HaGeolocationTrigger extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: GeoLocationTrigger;
     disabled: boolean;

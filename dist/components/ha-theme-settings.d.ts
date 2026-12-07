@@ -22,6 +22,7 @@ export interface ThemeSettingsLabels {
 }
 export declare class HaThemeSettings extends LitElement {
     private _ui;
+    private _localize;
     selectedTheme?: ThemeSettings | null;
     labels?: ThemeSettingsLabels;
     description?: TemplateResult | string;
@@ -33,7 +34,9 @@ export declare class HaThemeSettings extends LitElement {
     protected render(): TemplateResult;
     private _handleColorChange;
     private _resetColors;
-    private _supportsModeSelection;
+    private _modeValue;
+    /** Colors the theme sets itself, `undefined` when the user can pick them. */
+    private _themeColors;
     private _handleDarkMode;
     private _handleThemeSelection;
     static styles: import("lit").CSSResult;

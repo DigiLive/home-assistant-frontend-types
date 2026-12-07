@@ -1,6 +1,7 @@
 import type { PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import type { Statistics, StatisticsMetaData, StatisticType } from "../../data/recorder";
+import type { ChartSelectMode, ChartTimeRange, ZoomSliderMode } from "./ha-chart-base";
 import "./ha-chart-base";
 import "./ha-chart-tooltip-marker";
 export declare const supportedStatTypeMap: Record<StatisticType, StatisticType>;
@@ -25,6 +26,10 @@ export declare class StatisticsChart extends LitElement {
     daysToShow?: number;
     height?: string;
     expandLegend?: boolean;
+    selectMode: ChartSelectMode;
+    zoomSlider: ZoomSliderMode;
+    highlight?: ChartTimeRange;
+    private _chartBase?;
     private _chartData;
     private _legendData;
     private _statisticIds;
@@ -42,6 +47,8 @@ export declare class StatisticsChart extends LitElement {
     willUpdate(changedProps: PropertyValues): void;
     firstUpdated(): void;
     protected render(): TemplateResult;
+    resetZoom(): void;
+    private _snapSelection;
     private _datasetHidden;
     private _datasetUnhidden;
     private _handleLegendLabelClick;

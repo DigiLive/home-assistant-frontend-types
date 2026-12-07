@@ -1,5 +1,5 @@
 /** Style ids, in the order the card editor offers them */
-export declare const MAP_STYLES: readonly ["default", "colorful", "natural", "muted", "gray", "toner"];
+export declare const MAP_STYLES: readonly ["default", "colorful", "natural", "muted", "gray", "toner", "neon"];
 export type MapStyle = (typeof MAP_STYLES)[number];
 export declare const DEFAULT_MAP_STYLE: MapStyle;
 /** @versatiles/style's cartographies, each a light and a dark palette */
@@ -57,14 +57,22 @@ export interface ResolvedMapStyle {
     /** Fetched rather than built: the default, while nothing was added to it */
     shipped?: "light" | "dark";
     /**
-     * The style's own colors, without what the theme or the card painted over
-     * them. What to fall back on when the builder rejects an adjustment, so a
-     * bad value costs the adjustments rather than the cartography.
+     * The style as it comes: its colors and its own adjustments, without what
+     * the theme or the card painted over them. What to fall back on when the
+     * builder rejects an adjustment, so a bad value costs the card's adjustments
+     * rather than the style.
      */
-    baseColors?: Record<string, string>;
+    styleOptions?: Record<string, unknown>;
 }
 export declare const isCustomMapStyle: (style: MapStyleConfig | undefined) => style is CustomMapStyleConfig;
-export declare const paletteFor: (style: MapStyle, darkMode: boolean) => MapPalette;
+/**
+ * Whether the map comes out dark: the theme mode's answer, unless the style
+ * only has the one half. What the map's own chrome and the theme tokens have
+ * to follow, rather than the theme mode.
+ */
+export declare const isDarkMapStyle: (style: MapStyleConfig | undefined, darkMode: boolean) => boolean;
+/** The half to draw; `dark` is the map's, from isDarkMapStyle */
+export declare const paletteFor: (style: MapStyle, dark: boolean) => MapPalette;
 /**
  * A picked cartography back into a config value, keeping whatever only YAML can
  * write. A bare name while there is nothing else, an object once there is.

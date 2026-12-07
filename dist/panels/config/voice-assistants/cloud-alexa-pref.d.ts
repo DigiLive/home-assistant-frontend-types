@@ -3,7 +3,7 @@ import "../../../components/ha-alert";
 import "../../../components/ha-button";
 import "../../../components/ha-card";
 import "../../../components/ha-switch";
-import "../../../components/item/ha-row-item";
+import "../../../components/item/ha-list-item-switch";
 import "../../../components/voice-assistant-brand-icon";
 import type { CloudStatusLoggedIn } from "../../../data/cloud";
 import type { ExposeEntitySettings } from "../../../data/expose";

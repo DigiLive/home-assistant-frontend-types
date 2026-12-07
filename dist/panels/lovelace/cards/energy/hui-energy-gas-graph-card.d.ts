@@ -1,3 +1,4 @@
+import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
 import "../../../../components/chart/ha-chart-base";
 import "../../../../components/ha-card";
@@ -19,6 +20,7 @@ export declare class HuiEnergyGasGraphCard extends LitElement implements Lovelac
     private _unit?;
     private _total?;
     private _gasStatIds?;
+    private _data?;
     private _i18n;
     private _hassConfig;
     private _gasUnits?;
@@ -29,6 +31,7 @@ export declare class HuiEnergyGasGraphCard extends LitElement implements Lovelac
     constructor();
     getCardSize(): Promise<number> | number;
     setConfig(config: EnergyGasGraphCardConfig): void;
+    protected willUpdate(changedProps: PropertyValues): void;
     private get _displayPrecision();
     private get _gasFormatOptions();
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;

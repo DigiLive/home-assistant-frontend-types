@@ -1,3 +1,4 @@
+import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
 import "../../../../components/chart/ha-chart-base";
 import "../../../../components/ha-card";
@@ -17,6 +18,8 @@ export declare class HuiEnergyUsageGraphCard extends LitElement implements Lovel
     private _compareStart?;
     private _compareEnd?;
     private _total?;
+    private _totalCost?;
+    private _data?;
     private _i18n;
     private _hassConfig;
     private _states;
@@ -25,6 +28,7 @@ export declare class HuiEnergyUsageGraphCard extends LitElement implements Lovel
     constructor();
     getCardSize(): Promise<number> | number;
     setConfig(config: EnergyUsageGraphCardConfig): void;
+    protected willUpdate(changedProps: PropertyValues): void;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     private _formatTotal;
     private _createOptions;

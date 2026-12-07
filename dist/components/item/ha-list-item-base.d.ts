@@ -1,4 +1,5 @@
-import type { CSSResultGroup } from "lit";
+import type { CSSResultGroup, PropertyValues } from "lit";
+import type { HaListBase } from "../list/ha-list-base";
 import "../list/types";
 import { HaRowItem } from "./ha-row-item";
 /**
@@ -36,9 +37,10 @@ export declare class HaListItemBase extends HaRowItem {
     active: boolean;
     /** Host `role` attribute. Subclasses override. */
     protected readonly defaultRole: string;
-    private _list?;
+    protected _list?: HaListBase;
     connectedCallback(): void;
     disconnectedCallback(): void;
+    protected updated(changed: PropertyValues<this>): void;
     /**
      * Activate the item (Enter/Space from the parent list). Default dispatches
      * a click on the host. Subclasses that wrap a native element (e.g. `<a>`)

@@ -1,5 +1,6 @@
 import type { PropertyValues } from "lit";
 import { ReactiveElement } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import type { HASSDomEvent } from "../../../common/dom/fire_event";
 import "../../../components/ha-svg-icon";
 import type { LovelaceBadgeConfig } from "../../../data/lovelace/config/badge";
@@ -11,44 +12,43 @@ import type { HuiBadge } from "../badges/hui-badge";
 import "../cards/hui-card";
 import { type DeleteBadgeParams } from "../editor/delete-badge";
 import { type DeleteCardParams } from "../editor/delete-card";
-import type { LovelacePath } from "../editor/lovelace-path";
 import "../sections/hui-section";
 import type { HuiSection } from "../sections/hui-section";
 import type { Lovelace } from "../types";
 declare global {
     interface HASSDomEvents {
         "ll-create-card": {
-            path: LovelacePath;
+            path: ConfigPath;
             suggested?: string[];
         };
         "ll-edit-card": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-delete-card": DeleteCardParams;
         "ll-duplicate-card": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-copy-card": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-cut-card": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-paste-card": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-create-badge": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-edit-badge": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-delete-badge": DeleteBadgeParams;
         "ll-copy-badge": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
         "ll-cut-badge": {
-            path: LovelacePath;
+            path: ConfigPath;
         };
     }
     interface HTMLElementEventMap {

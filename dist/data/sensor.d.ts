@@ -9,4 +9,4 @@ export declare const isNumericSensorDeviceClass: (deviceClass?: string) => boole
 export interface SensorDeviceClassUnits {
     units: string[];
 }
-export declare const getSensorDeviceClassConvertibleUnits: (hass: HomeAssistant, deviceClass: string) => Promise<SensorDeviceClassUnits>;
+export declare const getSensorDeviceClassConvertibleUnits: (callWS: HomeAssistant["callWS"], deviceClass: string) => Promise<SensorDeviceClassUnits>;

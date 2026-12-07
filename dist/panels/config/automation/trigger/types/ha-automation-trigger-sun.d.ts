@@ -4,6 +4,7 @@ import type { HomeAssistant } from "../../../../../types";
 import type { TriggerElement } from "../ha-automation-trigger-row";
 import "../../../../../components/ha-form/ha-form";
 export declare class HaSunTrigger extends LitElement implements TriggerElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: SunTrigger;
     disabled: boolean;

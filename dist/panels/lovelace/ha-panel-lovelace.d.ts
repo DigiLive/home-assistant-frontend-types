@@ -34,6 +34,7 @@ export declare class LovelacePanel extends LitElement {
     private _lovelaceChanged;
     get urlPath(): string;
     private _forceFetchConfig;
+    private _redirectToHome;
     private _fetchConfig;
     private _normalizeLovelaceConfig;
     private _setLovelaceConfig;

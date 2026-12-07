@@ -8,6 +8,8 @@ export declare class HaMoreInfoStateHeader extends LitElement {
     stateObj: LightEntity;
     stateOverride?: string;
     changedOverride?: number;
+    changedTextOverride?: string;
+    stateAccent: boolean;
     private _absoluteTime;
     private _formatters;
     private _localizeState;

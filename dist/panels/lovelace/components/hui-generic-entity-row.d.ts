@@ -12,8 +12,13 @@ export declare class HuiGenericEntityRow extends LitElement {
     secondaryText?: string;
     hideName: boolean;
     catchInteraction?: any;
+    private _controlSlot?;
+    private _pressedControl;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     protected updated(changedProps: PropertyValues<this>): void;
+    private _handlePointerDown;
+    private _handleClick;
+    private _isControlEvent;
     private _handleAction;
     static styles: import("lit").CSSResult;
 }

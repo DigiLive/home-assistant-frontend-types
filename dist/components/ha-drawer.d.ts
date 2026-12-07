@@ -20,6 +20,7 @@ export declare class HaDrawer extends LitElement {
     direction: "ltr" | "rtl";
     type: "" | "dismissible" | "modal";
     open: boolean;
+    accessibleLabel?: string;
     private _modalDrawer?;
     private _sidebarShell?;
     private _sidebarTransitionActive;

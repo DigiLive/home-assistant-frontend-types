@@ -1,6 +1,6 @@
 import { LitElement, nothing, type PropertyValues } from "lit";
 import "../../../components/ha-snap-bottom-sheet";
-import { type SidebarConfig } from "../../../data/automation";
+import type { SidebarConfig } from "../../../data/automation";
 import type { HomeAssistant } from "../../../types";
 import "./sidebar/ha-automation-sidebar-action";
 import "./sidebar/ha-automation-sidebar-condition";
@@ -18,12 +18,18 @@ export default class HaAutomationSidebar extends LitElement {
     private _yamlMode;
     private _resizing;
     private _manifests?;
+    private _registry?;
+    private readonly _pathProvider;
+    private _unsubscribeRegistry?;
     private _bottomSheetElement?;
     private _handleElement?;
     private _contentElement?;
     private _resizeStartX;
     private _focusYamlEditor;
     private _tinykeysUnsub?;
+    connectedCallback(): void;
+    protected willUpdate(changedProperties: PropertyValues<this>): void;
+    private _syncPath;
     protected updated(changedProperties: PropertyValues<this>): void;
     disconnectedCallback(): void;
     private _renderContent;

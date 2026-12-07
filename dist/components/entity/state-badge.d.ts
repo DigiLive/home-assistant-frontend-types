@@ -16,6 +16,7 @@ export declare class StateBadge extends LitElement {
     icon: boolean;
     private _connection?;
     private _brandsAccessToken?;
+    private _darkMode?;
     private _iconStyle;
     connectedCallback(): void;
     disconnectedCallback(): void;

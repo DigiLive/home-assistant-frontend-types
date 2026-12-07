@@ -1,4 +1,4 @@
-import type { TemplateResult } from "lit";
+import type { PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "./ha-combo-box-item";
 import "./ha-generic-picker";
@@ -12,8 +12,13 @@ export declare class HaIconPicker extends LitElement {
     disabled: boolean;
     required: boolean;
     invalid: boolean;
+    suggestedIcons?: string[];
+    private _localize;
+    private _picker?;
     private _getIconPickerItems;
+    protected updated(changedProps: PropertyValues): void;
     protected render(): TemplateResult;
+    private _itemsWithSuggestions;
     private _filterIcons;
     protected firstUpdated(): void;
     private _valueChanged;

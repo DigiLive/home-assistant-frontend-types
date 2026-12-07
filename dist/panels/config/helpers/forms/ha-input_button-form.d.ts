@@ -3,9 +3,8 @@ import { LitElement, nothing } from "lit";
 import "../../../../components/ha-icon-picker";
 import "../../../../components/input/ha-input";
 import type { InputButton } from "../../../../data/input_button";
-import type { HomeAssistant } from "../../../../types";
 declare class HaInputButtonForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _name;

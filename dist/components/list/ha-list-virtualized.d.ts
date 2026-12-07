@@ -55,11 +55,19 @@ export declare class HaListVirtualized extends HaListBase {
     protected virtualizerElement?: LitVirtualizer<HaListVirtualizedItem>;
     protected rangeStart: number;
     protected rangeEnd: number;
+    private _visibleStart;
+    private _visibleEnd;
     private _activeItemFocus;
     private _scrollToActiveItem;
-    willUpdate(changedProps: PropertyValues): void;
+    willUpdate(changedProps: PropertyValues<this>): void;
     /** The element that scrolls the rows, once the virtualizer has rendered. */
     get scrollElement(): HTMLElement | undefined;
+    /**
+     * Render the rows in view again. Call it when `rowRenderer` reads state
+     * that is not part of `rows`, like the selection.
+     */
+    requestRowsUpdate(): void;
+    private _followActiveRow;
     /** Scroll the row at `index` into view. */
     scrollToIndex(index: number, block?: ScrollLogicalPosition): void;
     private _loadVirtualizer;
@@ -78,6 +86,7 @@ export declare class HaListVirtualized extends HaListBase {
      */
     focusItemAtIndex(index: number): void;
     protected applyActive(focusItem: boolean): void;
+    private _tabStopIndex;
     private _applyVirtualActive;
     private _handleVisibilityChanged;
     private _handleRangeChanged;

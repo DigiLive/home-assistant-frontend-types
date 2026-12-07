@@ -6,6 +6,7 @@ import type { TimeTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import type { TriggerElement } from "../ha-automation-trigger-row";
 export declare class HaTimeTrigger extends LitElement implements TriggerElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: TimeTrigger;
     disabled: boolean;
@@ -15,6 +16,8 @@ export declare class HaTimeTrigger extends LitElement implements TriggerElement 
     private _schema;
     shouldUpdate(changedProperties: PropertyValues<this>): boolean;
     private _data;
+    private _formFieldError;
+    private _formErrors;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     private _valueChanged;
     private _computeLabelCallback;

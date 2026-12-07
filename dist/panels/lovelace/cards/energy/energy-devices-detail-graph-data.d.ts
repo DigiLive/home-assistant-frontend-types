@@ -1,4 +1,5 @@
 import type { BarSeriesOption } from "echarts/charts";
+import type { CallbackDataParams } from "echarts/types/dist/shared";
 import type { HassEntities } from "home-assistant-js-websocket";
 import type { LocalizeFunc } from "../../../../common/translations/localize";
 import type { CustomLegendOption } from "../../../../components/chart/ha-chart-base";
@@ -43,4 +44,9 @@ declare const getStatIdFromId: (id: string) => string;
  * deterministic and benchmarkable.
  */
 export declare function generateEnergyDevicesDetailGraphData(params: EnergyDevicesDetailGraphDataParams): EnergyDevicesDetailGraphData;
+/**
+ * Sorts the device rows of each period largest first and folds all but the
+ * largest `maxRows` into one row. Untracked rows are never folded.
+ */
+export declare const limitTooltipParams: (params: CallbackDataParams[], maxRows: number, otherName: (count: number) => string) => CallbackDataParams[];
 export { getStatIdFromId, UNIT };

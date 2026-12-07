@@ -21,6 +21,9 @@ declare class ZHAConfigDashboard extends LitElement {
     private _configEntry?;
     private _configuration?;
     private _offlineDevices;
+    private _devices?;
+    /** The full registry, as hass.entities leaves out disabled entities. */
+    private _entityReg?;
     private _totalGroups?;
     private _asyncDataLoaded;
     private _error?;
@@ -36,6 +39,11 @@ declare class ZHAConfigDashboard extends LitElement {
     private _fetchConfiguration;
     private _createAndDownloadBackup;
     private _openOptionFlow;
+    /**
+     * How many devices need attention on the network health page. Only those
+     * findings count here, so battery readings are not needed.
+     */
+    private _healthAttention;
     private _fetchDevicesAndGroups;
     static get styles(): CSSResultGroup;
 }

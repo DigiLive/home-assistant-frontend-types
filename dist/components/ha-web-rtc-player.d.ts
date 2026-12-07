@@ -33,6 +33,8 @@ export declare class HaWebRtcPlayer extends LitElement {
     private _microphoneDenied;
     private _microphoneRequest;
     get microphoneState(): WebRtcMicrophoneState;
+    /** The video that plays the stream, undefined while showing an error. */
+    get videoElement(): HTMLVideoElement | undefined;
     get microphoneTrack(): MediaStreamTrack | undefined;
     toggleMicrophone(): Promise<void>;
     private _captureReconnectFrame;
@@ -42,14 +44,23 @@ export declare class HaWebRtcPlayer extends LitElement {
     private _candidatesList;
     private _hiddenCleanupTimeout?;
     private _cleanUpCount;
+    private _connectTimeout?;
+    private _retryTimeout?;
+    private _retryMicrophoneTrack?;
+    private _retries;
+    private _hasPlayed;
     private _handleVisibilityChange;
     protected render(): TemplateResult;
     connectedCallback(): void;
     disconnectedCallback(): void;
     protected willUpdate(changedProperties: PropertyValues<this>): void;
+    /** Starts a new stream, not a retry of the current one. */
+    private _restartWebRtc;
     private _startWebRtc;
     private _startNegotiation;
     private _iceConnectionStateChanged;
+    private _startConnectTimeout;
+    private _retryOrFail;
     private _handleOfferEvent;
     private _handleIceCandidate;
     private _addTrack;

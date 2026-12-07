@@ -3,6 +3,7 @@ import { LitElement } from "lit";
 import type { HassTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 export declare class HaHassTrigger extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: HassTrigger;
     disabled: boolean;

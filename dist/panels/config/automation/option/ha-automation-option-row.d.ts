@@ -16,6 +16,7 @@ import "../action/ha-automation-action";
 import "../condition/ha-automation-condition";
 import "../ha-automation-editor-warning";
 import "../trigger/ha-automation-trigger-references";
+import { AutomationPathController } from "../automation-path";
 export default class HaAutomationOptionRow extends LitElement {
     hass: HomeAssistant;
     option?: Option;
@@ -27,6 +28,7 @@ export default class HaAutomationOptionRow extends LitElement {
     last: boolean;
     optionsInSidebar: boolean;
     sortSelected: boolean;
+    protected readonly pathController: AutomationPathController;
     private _expanded;
     private _selected;
     private _collapsed;
@@ -39,6 +41,7 @@ export default class HaAutomationOptionRow extends LitElement {
     private _actionElement?;
     private _automationRowElement?;
     get selected(): boolean;
+    get collapsed(): boolean;
     static checkUiSupport(_localize: LocalizeFunc, option: Option): Error | undefined;
     protected willUpdate(changedProperties: PropertyValues): void;
     protected updated(changedProperties: PropertyValues<this>): void;

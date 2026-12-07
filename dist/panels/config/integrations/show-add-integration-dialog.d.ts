@@ -6,6 +6,7 @@ export interface AddIntegrationDialogParams {
     initialFilter?: string;
     integrationFilter?: IntegrationFilter;
     navigateToResult?: boolean;
+    category?: string;
 }
 export interface YamlIntegrationDialogParams {
     manifest: IntegrationManifest;

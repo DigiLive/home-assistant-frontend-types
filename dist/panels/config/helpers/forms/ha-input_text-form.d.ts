@@ -7,9 +7,8 @@ import "../../../../components/radio/ha-radio-group";
 import "../../../../components/radio/ha-radio-option";
 import "../../../../components/input/ha-input";
 import type { InputText } from "../../../../data/input_text";
-import type { HomeAssistant } from "../../../../types";
 declare class HaInputTextForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _item?;

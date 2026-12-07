@@ -17,10 +17,12 @@ export declare const hasEnergySource: (prefs: EnergyPreferences) => boolean;
 export declare const hasGasSource: (prefs: EnergyPreferences) => boolean;
 export declare const hasWaterSource: (prefs: EnergyPreferences) => boolean;
 export declare const hasWaterDevices: (prefs: EnergyPreferences) => boolean;
+export declare const hasGasDevices: (prefs: EnergyPreferences) => boolean;
 export declare const hasDeviceConsumption: (prefs: EnergyPreferences) => boolean;
 export declare const hasPowerSources: (prefs: EnergyPreferences) => boolean;
 export declare const hasPowerDevices: (prefs: EnergyPreferences) => boolean;
 export declare const hasWaterRateDevices: (prefs: EnergyPreferences) => boolean;
+export declare const hasGasRateDevices: (prefs: EnergyPreferences) => boolean;
 /** A water source exposing a live flow-rate statistic. */
 export declare const hasWaterRateSource: (prefs: EnergyPreferences) => boolean;
 /** A gas source exposing a live flow-rate statistic. */

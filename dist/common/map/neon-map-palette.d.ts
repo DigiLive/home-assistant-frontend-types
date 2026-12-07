@@ -1,0 +1,62 @@
+export declare const NEON_MAP_COLORS_DARK: {
+    background: string;
+    land: string;
+    water: string;
+    labelWater: string;
+    glacier: string;
+    natureWood: string;
+    natureGrass: string;
+    naturePark: string;
+    natureLeisure: string;
+    natureAgriculture: string;
+    natureWetland: string;
+    natureSand: string;
+    natureRock: string;
+    areaResidential: string;
+    areaCommercial: string;
+    areaIndustrial: string;
+    areaWaste: string;
+    areaBurial: string;
+    siteParking: string;
+    siteSports: string;
+    siteEducation: string;
+    siteHospital: string;
+    siteDanger: string;
+    sitePrison: string;
+    siteConstruction: string;
+    building: string;
+    buildingBg: string;
+    roadStreet: string;
+    roadStreetBg: string;
+    roadSecondary: string;
+    roadSecondaryBg: string;
+    roadTrunk: string;
+    roadTrunkBg: string;
+    roadMotorway: string;
+    roadMotorwayBg: string;
+    transitRail: string;
+    transitSubway: string;
+    transitCycle: string;
+    transitFoot: string;
+    boundary: string;
+    boundaryDisputed: string;
+    label: string;
+    labelHalo: string;
+    labelSymbol: string;
+    labelPoi: string;
+    labelShield: string;
+    labelHousenumber: string;
+};
+/** Builder options the style comes with, under whatever a card adds */
+export declare const NEON_MAP_OPTIONS: {
+    recolor: {
+        saturate: number;
+        contrast: number;
+    };
+    text: {
+        transform: string;
+        letterSpacing: number;
+        haloWidth: number;
+        haloBlur: number;
+    };
+};

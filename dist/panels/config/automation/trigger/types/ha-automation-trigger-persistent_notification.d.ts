@@ -5,6 +5,7 @@ import type { PersistentNotificationTrigger } from "../../../../../data/automati
 import type { HomeAssistant } from "../../../../../types";
 import type { TriggerElement } from "../ha-automation-trigger-row";
 export declare class HaPersistentNotificationTrigger extends LitElement implements TriggerElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: PersistentNotificationTrigger;
     disabled: boolean;

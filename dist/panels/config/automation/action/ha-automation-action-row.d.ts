@@ -33,6 +33,7 @@ import "./types/ha-automation-action-set_conversation_response";
 import "./types/ha-automation-action-stop";
 import "./types/ha-automation-action-wait_for_trigger";
 import "./types/ha-automation-action-wait_template";
+import { AutomationPathController } from "../automation-path";
 export interface ActionElement extends LitElement {
     action: Action;
     expandAll?: () => void;
@@ -46,11 +47,13 @@ export default class HaAutomationActionRow extends LitElement {
     narrow: boolean;
     disabled: boolean;
     root: boolean;
+    index: number;
     first?: boolean;
     last?: boolean;
     highlight?: boolean;
     optionsInSidebar: boolean;
     sortSelected: boolean;
+    protected readonly pathController: AutomationPathController;
     _clipboard?: AutomationClipboard;
     _entityReg: EntityRegistryEntry[];
     private _uiModeAvailable;
@@ -68,6 +71,7 @@ export default class HaAutomationActionRow extends LitElement {
     private _runResultTimeout?;
     private _sidebarAction?;
     get selected(): boolean;
+    get collapsed(): boolean;
     protected firstUpdated(changedProperties: PropertyValues<this>): void;
     protected willUpdate(changedProperties: PropertyValues): void;
     protected updated(changedProperties: PropertyValues<this>): void;

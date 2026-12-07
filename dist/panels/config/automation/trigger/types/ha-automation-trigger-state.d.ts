@@ -6,6 +6,7 @@ import type { StateTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import type { TriggerElement } from "../ha-automation-trigger-row";
 export declare class HaStateTrigger extends LitElement implements TriggerElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: StateTrigger;
     disabled: boolean;

@@ -17,7 +17,7 @@ export declare class HuiCardElementEditor extends HuiTypedElementEditor<Lovelace
     get _showLayoutTab(): boolean;
     protected renderConfigElement(): TemplateResult;
     private _handleTabChanged;
-    static styles: import("lit").CSSResult[];
+    static styles: import("lit").CSSResultGroup[];
 }
 declare global {
     interface HTMLElementTagNameMap {

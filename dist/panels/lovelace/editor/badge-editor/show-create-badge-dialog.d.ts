@@ -1,9 +1,9 @@
+import type { ConfigPath } from "../../../../common/util/config-path";
 import type { LovelaceConfig } from "../../../../data/lovelace/config/types";
-import type { LovelacePath } from "../lovelace-path";
 export interface CreateBadgeDialogParams {
     lovelaceConfig: LovelaceConfig;
     saveConfig: (config: LovelaceConfig) => void;
-    path: LovelacePath;
+    path: ConfigPath;
     suggestedBadges?: string[];
     entities?: string[];
 }

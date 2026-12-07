@@ -36,6 +36,7 @@ export declare class HaNumericThresholdSelector extends LitElement {
     protected render(): import("lit-html").TemplateResult<1>;
     private _buildTypeOptions;
     private _renderUnitSelect;
+    private _getActiveChoice;
     private _renderValueRow;
     private _typeChanged;
     private _choiceChanged;

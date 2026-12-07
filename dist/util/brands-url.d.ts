@@ -21,3 +21,4 @@ export declare const hardwareBrandsUrl: (options: HardwareBrandsOptions, hassUrl
 export declare const addBrandsAuth: (url: string, hassUrl?: string) => string;
 export declare const extractDomainFromBrandUrl: (url: string) => string;
 export declare const isBrandUrl: (thumbnail: string | "") => boolean;
+export declare const darkBrandUrl: (url: string) => string;

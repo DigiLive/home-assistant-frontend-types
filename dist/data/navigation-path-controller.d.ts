@@ -11,18 +11,19 @@ import { type NavigationPathInfo } from "./compute-navigation-path-info";
 export declare class NavigationPathInfoController extends ContextController {
     private _localize?;
     private _panels?;
-    private _areas?;
-    private _devices?;
+    private _registries?;
     private _config?;
     private _connection?;
     private _info;
     private _unsub?;
     private _path?;
+    private _resolvedInputs?;
     get info(): NavigationPathInfo;
     update(path: string | undefined): void;
     hostConnected(): void;
     hostDisconnected(): void;
     protected contextUpdated(): void;
+    private _inputs;
     private _resolve;
     private _unsubscribe;
 }

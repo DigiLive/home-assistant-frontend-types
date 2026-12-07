@@ -4,6 +4,7 @@ import type { SetConversationResponseAction } from "../../../../../data/script";
 import type { HomeAssistant } from "../../../../../types";
 import type { ActionElement } from "../ha-automation-action-row";
 export declare class HaSetConversationResponseAction extends LitElement implements ActionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     action: SetConversationResponseAction;
     disabled: boolean;

@@ -3,6 +3,7 @@ import type { TemplateTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import "../../../../../components/ha-form/ha-form";
 export declare class HaTemplateTrigger extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: TemplateTrigger;
     disabled: boolean;

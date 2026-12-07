@@ -1,9 +1,8 @@
 import type { HassEntityAttributeBase, HassEntityBase } from "home-assistant-js-websocket";
 import type { HomeAssistant, HomeAssistantApi } from "../types";
+import type { StreamType } from "./camera-streams";
 export declare const CAMERA_ORIENTATIONS: number[];
-export declare const STREAM_TYPE_HLS = "hls";
-export declare const STREAM_TYPE_WEB_RTC = "web_rtc";
-export type StreamType = typeof STREAM_TYPE_HLS | typeof STREAM_TYPE_WEB_RTC;
+export { STREAM_TYPE_HLS, STREAM_TYPE_WEB_RTC, type StreamType, } from "./camera-streams";
 export { CameraEntityFeature } from "./feature/camera_entity_feature";
 interface CameraEntityAttributes extends HassEntityAttributeBase {
     model_name?: string;

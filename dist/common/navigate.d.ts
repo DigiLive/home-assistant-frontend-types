@@ -6,6 +6,13 @@ declare global {
 export interface NavigateOptions {
     replace?: boolean;
     data?: Record<string, unknown>;
+    /**
+     * Leave open dialogs open. For a replace that only canonicalizes the current
+     * URL, like a router filling in its default page: a dialog restored from the
+     * URL, such as a more-info deep link, may already be open at that point, and
+     * the entry keeps its state so back still closes it.
+     */
+    keepDialogs?: boolean;
 }
 /**
  * State of the current history entry. Always read through this, the app writes

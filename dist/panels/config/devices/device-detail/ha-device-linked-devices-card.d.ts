@@ -2,7 +2,8 @@ import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
 import "../../../../components/ha-card";
 import "../../../../components/ha-icon-next";
-import "../../../../components/ha-list-item";
+import "../../../../components/item/ha-list-item-button";
+import "../../../../components/list/ha-list-nav";
 import type { ConfigEntry } from "../../../../data/config_entries";
 import type { HomeAssistant } from "../../../../types";
 export declare class HaDeviceLinkedDevicesCard extends LitElement {

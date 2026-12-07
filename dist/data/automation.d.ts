@@ -286,7 +286,6 @@ export declare const duplicateAutomation: (config: AutomationConfig) => void;
 export declare const getAutomationEditorInitData: () => Partial<AutomationConfig>;
 export declare const isTrigger: (config: unknown) => boolean;
 export declare const isCondition: (config: unknown) => boolean;
-export declare const isScriptField: (config: unknown) => boolean;
 export declare const subscribeTrigger: (hass: HomeAssistant, onChange: (result: {
     variables: {
         trigger: Record<string, unknown>;
@@ -317,6 +316,7 @@ export interface BaseSidebarConfig {
     editNote: () => void;
 }
 export interface TriggerSidebarConfig extends BaseSidebarConfig {
+    type: "trigger";
     save: (value: Trigger) => void;
     replace?: () => void;
     rename: () => void;
@@ -335,6 +335,7 @@ export interface TriggerSidebarConfig extends BaseSidebarConfig {
     pasteAvailable: () => boolean;
 }
 export interface ConditionSidebarConfig extends BaseSidebarConfig {
+    type: "condition";
     save: (value: Condition) => void;
     replace?: () => void;
     rename: () => void;
@@ -353,6 +354,7 @@ export interface ConditionSidebarConfig extends BaseSidebarConfig {
     pasteAvailable: () => boolean;
 }
 export interface ActionSidebarConfig extends BaseSidebarConfig {
+    type: "action";
     save: (value: Action) => void;
     replace?: () => void;
     rename: () => void;
@@ -373,6 +375,7 @@ export interface ActionSidebarConfig extends BaseSidebarConfig {
     pasteAvailable: () => boolean;
 }
 export interface OptionSidebarConfig extends BaseSidebarConfig {
+    type: "option";
     save: (value: unknown) => void;
     rename: () => void;
     duplicate: () => void;
@@ -385,6 +388,7 @@ export interface OptionSidebarConfig extends BaseSidebarConfig {
     note?: string;
 }
 export interface ScriptFieldSidebarConfig extends BaseSidebarConfig {
+    type: "script-field";
     save: (value: Field) => void;
     config: {
         field: Field;

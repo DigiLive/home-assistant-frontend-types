@@ -1,15 +1,14 @@
 import type { CSSResultGroup, PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
 import "../ha-button";
-import "../ha-check-list-item";
 import "../ha-dialog";
-import "../ha-dialog-footer";
 import "../ha-dialog-header";
 import "../ha-icon-button";
-import "../ha-list";
 import "../ha-spinner";
 import "../ha-svg-icon";
 import "../ha-tip";
+import "../item/ha-list-item-option";
+import "../list/ha-list-selectable";
 import "./ha-media-upload-button";
 import type { MediaManageDialogParams } from "./show-media-manage-dialog";
 declare class DialogMediaManage extends LitElement {
@@ -29,7 +28,8 @@ declare class DialogMediaManage extends LitElement {
     private _dialogClosed;
     protected willUpdate(changedProps: PropertyValues): void;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
-    private _handleSelected;
+    private _handleItemSelected;
+    private _handleItemDeselected;
     private _startUploading;
     private _doneUploading;
     private _handleDeselectAll;

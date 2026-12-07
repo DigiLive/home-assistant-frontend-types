@@ -27,5 +27,9 @@ export interface OpenStreetMapPlace {
     };
     boundingbox: number[];
 }
+export declare const formatOpenStreetMapPlace: (place: OpenStreetMapPlace) => {
+    primary: string;
+    secondary: string;
+};
 export declare const searchPlaces: (address: string, hass: HomeAssistant, addressdetails?: boolean, limit?: number) => Promise<OpenStreetMapPlace[]>;
 export declare const reverseGeocode: (location: [number, number], hass: HomeAssistant, zoom?: number) => Promise<OpenStreetMapPlace>;

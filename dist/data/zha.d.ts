@@ -188,7 +188,7 @@ export interface ZHAGroupMember {
 export declare const reconfigureNode: (hass: HomeAssistant, ieeeAddress: string, callbackFunction: (message: ClusterConfigurationEvent) => void) => Promise<() => Promise<void>>;
 export declare const refreshTopology: (hass: HomeAssistant) => Promise<void>;
 export declare const fetchAttributesForCluster: (hass: HomeAssistant, ieeeAddress: string, endpointId: number, clusterId: number, clusterType: string) => Promise<Attribute[]>;
-export declare const fetchDevices: (hass: HomeAssistant) => Promise<ZHADevice[]>;
+export declare const fetchDevices: (hass: Pick<HomeAssistant, "callWS">) => Promise<ZHADevice[]>;
 export declare const fetchZHADevice: (hass: HomeAssistant, ieeeAddress: string) => Promise<ZHADevice>;
 export declare const fetchBindableDevices: (hass: HomeAssistant, ieeeAddress: string) => Promise<ZHADevice[]>;
 export declare const bindDevices: (hass: HomeAssistant, sourceIEEE: string, targetIEEE: string) => Promise<void>;

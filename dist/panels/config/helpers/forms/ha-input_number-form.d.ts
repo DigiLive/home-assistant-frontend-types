@@ -7,9 +7,8 @@ import "../../../../components/radio/ha-radio-option";
 import "../../../../components/ha-selector/ha-selector-unit-of-measurement";
 import "../../../../components/input/ha-input";
 import type { InputNumber } from "../../../../data/input_number";
-import type { HomeAssistant } from "../../../../types";
 declare class HaInputNumberForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _item?;

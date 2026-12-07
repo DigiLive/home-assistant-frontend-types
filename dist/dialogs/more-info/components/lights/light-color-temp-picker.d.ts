@@ -14,6 +14,7 @@ declare class LightColorTempPicker extends LitElement {
     stateObj: LightEntity;
     private _ctPickerValue?;
     private _isInteracting?;
+    private _pendingSync;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     private _generateTemperatureGradient;
     private _updateSliderValues;

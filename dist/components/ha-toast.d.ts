@@ -5,6 +5,7 @@ export interface ToastClosedEventDetail {
 }
 export declare class HaToast extends LitElement {
     labelText: string;
+    supportingText?: string;
     announceText?: string;
     timeoutMs: number;
     bottomOffset: number;
@@ -15,8 +16,11 @@ export declare class HaToast extends LitElement {
     private _active;
     private _visible;
     private _dismissTimer?;
+    private _dismissAt?;
     private _closeReason;
     private _transitionId;
+    private _shown;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     show(): Promise<void>;
     hide(reason?: ToastCloseReason): Promise<void>;

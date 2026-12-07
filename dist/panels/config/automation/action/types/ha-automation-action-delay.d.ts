@@ -1,11 +1,13 @@
 import type { PropertyValues } from "lit";
 import { LitElement } from "lit";
+import "../../../../../components/ha-alert";
 import "../../../../../components/ha-duration-input";
 import type { DelayAction } from "../../../../../data/script";
 import type { LocalizeFunc } from "../../../../../common/translations/localize";
 import type { HomeAssistant } from "../../../../../types";
 import type { ActionElement } from "../ha-automation-action-row";
 export declare class HaDelayAction extends LitElement implements ActionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     disabled: boolean;
     action: DelayAction;

@@ -1,7 +1,8 @@
 import type { PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "../../components/ha-icon-next";
-import "../../components/ha-list-item";
+import "../../components/item/ha-list-item-button";
+import "../../components/list/ha-list-base";
 import type { DataEntryFlowStepMenu } from "../../data/data_entry_flow";
 import type { HomeAssistant } from "../../types";
 import type { FlowConfig } from "./show-dialog-data-entry-flow";

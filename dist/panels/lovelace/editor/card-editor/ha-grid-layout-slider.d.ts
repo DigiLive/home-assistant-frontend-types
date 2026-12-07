@@ -22,6 +22,7 @@ export declare class HaGridLayoutSlider extends LitElement {
     pressed: boolean;
     tooltipVisible: boolean;
     private _mc?;
+    private _keyboardChanging;
     private get _range();
     private _valueToPercentage;
     private _percentageToValue;
@@ -37,6 +38,7 @@ export declare class HaGridLayoutSlider extends LitElement {
     private get _tenPercentStep();
     private _handleKeyDown;
     private _handleKeyUp;
+    private _endKeyboardChange;
     private _tooltipTimeout?;
     private _showTooltip;
     private _hideTooltip;

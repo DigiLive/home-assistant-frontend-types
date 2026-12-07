@@ -11,6 +11,7 @@ export interface Node {
     color?: string;
     passThrough?: boolean;
     entityId?: string;
+    group?: string;
 }
 export interface Link {
     source: string;
@@ -21,6 +22,10 @@ export interface SankeyChartData {
     nodes: Node[];
     links: Link[];
 }
+type ProcessedLink = Link & {
+    value: number;
+};
+export declare const fillSankeyLinkValues: (nodes: Node[], rawLinks: Link[]) => ProcessedLink[];
 export declare class HaSankeyChart extends LitElement {
     data: SankeyChartData;
     vertical: boolean;
@@ -35,7 +40,6 @@ export declare class HaSankeyChart extends LitElement {
     private _handleChartClick;
     private _computeData;
     private _createData;
-    private _processLinks;
     private _findParentIndex;
     static styles: import("lit").CSSResult;
 }
@@ -49,3 +53,4 @@ declare global {
         };
     }
 }
+export {};

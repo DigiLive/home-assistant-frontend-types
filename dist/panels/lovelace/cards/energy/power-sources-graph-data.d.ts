@@ -3,6 +3,7 @@ import type { HassEntities } from "home-assistant-js-websocket";
 import type { LocalizeFunc } from "../../../../common/translations/localize";
 import type { CustomLegendOption } from "../../../../components/chart/ha-chart-base";
 import type { EnergyData } from "../../../../data/energy";
+import type { HomeAssistant } from "../../../../types";
 export interface PowerSourcesGraphDataParams {
     localize: LocalizeFunc;
     formatPower: (powerWatts: number) => string;
@@ -15,6 +16,9 @@ export interface PowerSourcesGraphDataParams {
     end: Date;
     /** Current time, injected (was `Date.now()`). */
     now: number;
+    combineSources?: boolean;
+    formatEntityName?: HomeAssistant["formatEntityName"];
+    darkMode?: boolean;
 }
 export interface PowerSourcesGraphData {
     chartData: LineSeriesOption[];
@@ -23,7 +27,7 @@ export interface PowerSourcesGraphData {
     start: Date;
     end: Date;
 }
-export declare function getPowerLegendValues(energyData: EnergyData, states: HassEntities, formatPower: (powerWatts: number) => string): Record<string, string>;
+export declare function getPowerLegendValues(energyData: EnergyData, states: HassEntities, formatPower: (powerWatts: number) => string, combineSources?: boolean): Record<string, string>;
 /**
  * Transforms an energy collection update (`EnergyData` + prefs) into the
  * ECharts series, legend, and derived state for the power sources graph card.

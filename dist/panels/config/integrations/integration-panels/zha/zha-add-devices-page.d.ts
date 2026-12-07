@@ -21,14 +21,16 @@ declare class ZHAAddDevicesPage extends LitElement {
     private _addDevicesTimeoutHandle;
     private _subscribed?;
     private _wakeLock?;
+    private _connection?;
+    private _search?;
     connectedCallback(): void;
     disconnectedCallback(): void;
     protected updated(changedProps: PropertyValues<this>): void;
     protected render(): TemplateResult;
     private _toggleLogs;
     private _handleMessage;
+    private _connectionLost;
     private _unsubscribe;
-    private _deactivate;
     private _subscribe;
     static get styles(): CSSResultGroup;
 }

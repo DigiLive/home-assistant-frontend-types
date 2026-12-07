@@ -8,8 +8,10 @@ import "../../../../../components/ha-tooltip";
 import type { PlatformCondition } from "../../../../../data/automation";
 import { type ConditionDescription } from "../../../../../data/condition";
 import type { HomeAssistant } from "../../../../../types";
+import "../../../../../components/ha-input-helper-text";
 export declare class HaPlatformCondition extends LitElement {
     protected _targetExpandGroup: boolean;
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: PlatformCondition;
     description?: ConditionDescription;
@@ -22,6 +24,7 @@ export declare class HaPlatformCondition extends LitElement {
     static get defaultConfig(): PlatformCondition;
     protected willUpdate(changedProperties: PropertyValues<this>): void;
     protected render(): import("lit-html").TemplateResult<1>;
+    private _renderTargetError;
     private _targetSelector;
     private _renderField;
     private _generateContext;

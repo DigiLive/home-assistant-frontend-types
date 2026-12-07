@@ -17,3 +17,4 @@ export interface IngressPanelInfo {
 export type IngressPanelInfoMap = Record<string, IngressPanelInfo>;
 export declare const getIngressPanelInfoCollection: (conn: Connection) => import("home-assistant-js-websocket").Collection<IngressPanelInfoMap>;
 export declare const validateHassioSession: (hass: Pick<HomeAssistant, "callWS">, session: string) => Promise<void>;
+export declare const refreshHassioSession: (hass: Pick<HomeAssistant, "callWS">, slug: string, session: string) => Promise<string>;

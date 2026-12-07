@@ -9,6 +9,7 @@ import type { HomeAssistant } from "../../../../../types";
 export interface DeviceRowData extends DataTableRowData {
     id: string;
     name: string;
+    area: string | undefined;
     lqi: number;
     depth: number;
     relationship: string;

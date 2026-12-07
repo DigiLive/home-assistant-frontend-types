@@ -18,6 +18,8 @@ declare class HaPanelApp extends LitElement {
     private _handleSafeArea;
     private _enabledKioskMode;
     private _sessionKeepAlive?;
+    private _session?;
+    private _sessionRefresh?;
     private _fetchDataTimeout?;
     private _autoRetryUntil?;
     private _iframeRef;
@@ -34,6 +36,8 @@ declare class HaPanelApp extends LitElement {
     private _getAddonSlugFromRoutePanel;
     private _showErrorAndNavigateHome;
     private _fetchData;
+    private _handleVisibility;
+    private _refreshSession;
     private _checkLoaded;
     private _reloadIframe;
     private _toggleMenu;

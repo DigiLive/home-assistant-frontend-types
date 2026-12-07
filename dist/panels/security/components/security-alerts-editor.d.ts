@@ -1,4 +1,4 @@
-import { LitElement, type PropertyValues } from "lit";
+import { LitElement } from "lit";
 import type { SecurityAlertEntityConfig } from "../../../data/frontend";
 import "../../../components/entity/ha-entity-picker";
 import "../../../components/entity/state-badge";
@@ -12,8 +12,6 @@ export declare class SecurityAlertsEditor extends LitElement {
     private _states;
     private _registries;
     private _i18n;
-    private _entityContext?;
-    protected willUpdate(changedProps: PropertyValues): void;
     protected render(): import("lit-html").TemplateResult<1>;
     private _renderAlertEntity;
     private _changed;

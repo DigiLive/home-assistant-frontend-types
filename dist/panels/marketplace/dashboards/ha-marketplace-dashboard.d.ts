@@ -25,6 +25,8 @@ export declare class HaMarketplaceDashboard extends LitElement {
     private _config;
     private _brandsAccessToken?;
     private _api;
+    private _connection;
+    private _integrationCategoryIcons?;
     private _states?;
     private _entities;
     private _devices;
@@ -48,11 +50,13 @@ export declare class HaMarketplaceDashboard extends LitElement {
     protected render(): TemplateResult;
     private _renderToolbar;
     private _tabs;
+    private _marketplaceRepositories;
     private _repositoriesOfTab;
     private _skippedUpdateRepositories;
     private _applySkippedUpdates;
     private _filterRepositories;
     private _filtersOfTab;
+    private _stateValues;
     private _columns;
     private _showOverflowRepositoryMenu;
     private _handleSelectionChanged;
@@ -68,6 +72,8 @@ export declare class HaMarketplaceDashboard extends LitElement {
     private _dismissNew;
     private _statusStates;
     private _typeStates;
+    private _integrationCategoryStates;
+    private _tabIntegrationCategoryStates;
     private _sourceStates;
     private _groupOrder;
     private _handleRowClicked;
@@ -75,6 +81,7 @@ export declare class HaMarketplaceDashboard extends LitElement {
     private _statusFilterChanged;
     private _typeFilterChanged;
     private _sourceFilterChanged;
+    private _integrationCategoryFilterChanged;
     private _handleCollapseChanged;
     private _handleColumnsChanged;
     private _handleClearFilter;

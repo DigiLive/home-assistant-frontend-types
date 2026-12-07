@@ -11,6 +11,7 @@ import "../components/ha-more-info-state-header";
 declare class MoreInfoFan extends LitElement {
     private _formatters;
     private _api;
+    private _localize;
     stateObj?: FanEntity;
     _presetMode?: string;
     private _renderPresetModeIcon;

@@ -26,6 +26,7 @@ declare class HaPanelHistory extends LitElement {
     private _storedTargetPickerValue?;
     private _isLoading;
     private _zoomRange;
+    private _zoomBarHeld;
     private _filters;
     private _expandedFilter?;
     private _storedFilters?;
@@ -50,6 +51,8 @@ declare class HaPanelHistory extends LitElement {
     private _isZoomed;
     private _chartsZoomChanged;
     private _zoomSliderChanged;
+    private _holdZoomBar;
+    private _releaseZoomBar;
     private _resetZoom;
     private _renderEmptyState;
     willUpdate(changedProps: PropertyValues): void;

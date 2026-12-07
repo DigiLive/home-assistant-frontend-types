@@ -1,4 +1,5 @@
 import type { GenDataTaskResult } from "../../../data/ai_task";
+import type { RoomType } from "../../../data/area_icon_suggestions";
 import type { HomeAssistant } from "../../../types";
 import type { SuggestWithAIGenerateTask } from "../../../components/ha-suggest-with-ai-button";
 export interface MetadataSuggestionResult {
@@ -7,6 +8,7 @@ export interface MetadataSuggestionResult {
     category?: string;
     labels?: string[];
     floor?: string;
+    room?: RoomType;
 }
 export type MetadataSuggestionDomain = "automation" | "script" | "scene" | "area";
 export interface MetadataSuggestionInclude {
@@ -15,6 +17,7 @@ export interface MetadataSuggestionInclude {
     categories?: boolean;
     labels?: boolean;
     floor?: boolean;
+    room?: boolean;
 }
 export declare const SUGGESTION_INCLUDE_DEFAULT: MetadataSuggestionInclude;
 /**

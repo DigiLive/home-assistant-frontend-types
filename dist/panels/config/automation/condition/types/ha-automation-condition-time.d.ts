@@ -4,6 +4,7 @@ import type { TimeCondition } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import type { ConditionElement } from "../ha-automation-condition-row";
 export declare class HaTimeCondition extends LitElement implements ConditionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: TimeCondition;
     private _inputModeBefore?;

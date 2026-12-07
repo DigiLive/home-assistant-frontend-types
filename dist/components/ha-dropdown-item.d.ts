@@ -1,6 +1,6 @@
 import DropdownItem from "@home-assistant/webawesome/dist/components/dropdown-item/dropdown-item";
 import "@home-assistant/webawesome/dist/components/icon/icon";
-import { type CSSResultGroup } from "lit";
+import { type CSSResultGroup, type PropertyValues } from "lit";
 import "./ha-svg-icon";
 /**
  * Home Assistant dropdown item component
@@ -14,6 +14,8 @@ import "./ha-svg-icon";
  */
 export declare class HaDropdownItem extends DropdownItem {
     selected: boolean;
+    indeterminate: boolean;
+    updated(changedProperties: PropertyValues<this>): void;
     protected renderCheckboxIcon(): import("lit-html").TemplateResult<1>;
     static get styles(): CSSResultGroup;
 }

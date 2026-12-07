@@ -37,7 +37,6 @@ export declare class HaAutomationAddSearch extends LitElement {
     private _getEntitiesMemoized;
     private _getAreasAndFloorsMemoized;
     private _formatAreaFloorId;
-    private _getPickerSources;
     private _removeKeyboardShortcuts?;
     protected willUpdate(changedProps: PropertyValues<this>): void;
     disconnectedCallback(): void;

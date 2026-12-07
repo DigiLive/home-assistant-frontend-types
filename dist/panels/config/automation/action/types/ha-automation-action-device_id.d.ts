@@ -7,6 +7,7 @@ import type { DeviceAction } from "../../../../../data/device/device_automation"
 import type { EntityRegistryEntry } from "../../../../../data/entity/entity_registry";
 import type { HomeAssistant } from "../../../../../types";
 export declare class HaDeviceAction extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     disabled: boolean;
     action: DeviceAction;

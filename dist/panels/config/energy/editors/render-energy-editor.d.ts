@@ -1,0 +1,11 @@
+import { nothing } from "lit";
+import type { EnergyEditorConfig } from "./energy-editor";
+import "./ha-energy-battery-source-editor";
+import "./ha-energy-device-editor";
+import "./ha-energy-gas-source-editor";
+import "./ha-energy-grid-source-editor";
+import "./ha-energy-home-source-editor";
+import "./ha-energy-solar-source-editor";
+import "./ha-energy-water-gas-device-editor";
+import "./ha-energy-water-source-editor";
+export declare const renderEnergyEditor: (config: EnergyEditorConfig) => typeof nothing | import("lit-html").TemplateResult<1>;

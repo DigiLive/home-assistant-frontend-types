@@ -5,9 +5,8 @@ import "../../../../components/input/ha-input";
 import "../../../../components/radio/ha-radio-group";
 import "../../../../components/radio/ha-radio-option";
 import type { InputDateTime } from "../../../../data/input_datetime";
-import type { HomeAssistant } from "../../../../types";
 declare class HaInputDateTimeForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _item?;

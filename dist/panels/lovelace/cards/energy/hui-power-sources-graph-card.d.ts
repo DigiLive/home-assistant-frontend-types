@@ -20,6 +20,8 @@ export declare class HuiPowerSourcesGraphCard extends LitElement implements Love
     private _compareEnd?;
     private _i18n;
     private _hassConfig;
+    private _formatters;
+    private _ui;
     constructor();
     getCardSize(): Promise<number> | number;
     setConfig(config: PowerSourcesGraphCardConfig): void;

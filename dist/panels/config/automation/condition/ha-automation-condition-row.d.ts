@@ -32,6 +32,7 @@ import "./types/ha-automation-condition-template";
 import "./types/ha-automation-condition-time";
 import "./types/ha-automation-condition-trigger";
 import "./types/ha-automation-condition-zone";
+import { AutomationPathController } from "../automation-path";
 export interface ConditionElement extends LitElement {
     condition: Condition;
     expandAll?: () => void;
@@ -42,11 +43,13 @@ export default class HaAutomationConditionRow extends LitElement {
     condition: Condition;
     disabled: boolean;
     root: boolean;
+    index: number;
     first?: boolean;
     last?: boolean;
     narrow: boolean;
     highlight?: boolean;
     sortSelected: boolean;
+    protected readonly pathController: AutomationPathController;
     private _collapsed;
     private _isNew;
     private _warnings?;
@@ -63,6 +66,7 @@ export default class HaAutomationConditionRow extends LitElement {
     private _testingTimeout?;
     private _sidebarCondition?;
     get selected(): boolean;
+    get collapsed(): boolean;
     private _renderOverflowLabel;
     private _renderRow;
     protected render(): typeof nothing | TemplateResult<1>;

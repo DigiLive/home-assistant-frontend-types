@@ -5,9 +5,8 @@ import "../../../../components/ha-duration-input";
 import "../../../../components/ha-icon-picker";
 import "../../../../components/input/ha-input";
 import type { Timer } from "../../../../data/timer";
-import type { HomeAssistant } from "../../../../types";
 declare class HaTimerForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _item?;

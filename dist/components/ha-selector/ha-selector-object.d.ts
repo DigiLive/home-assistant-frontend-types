@@ -27,6 +27,7 @@ export declare class HaObjectSelector extends LitElement {
     protected render(): import("lit-html").TemplateResult<1>;
     private _formatOptions;
     private _schema;
+    private get _reorderable();
     private _itemMoved;
     private _addItem;
     private _editItem;

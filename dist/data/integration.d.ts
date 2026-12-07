@@ -5,10 +5,14 @@ export declare const integrationsWithPanel: {
     bluetooth: string;
     dhcp: string;
     infrared: string;
+    lorawan: string;
     matter: string;
+    modbus: string;
     mqtt: string;
+    radio_frequency: string;
     ssdp: string;
     thread: string;
+    usb: string;
     zeroconf: string;
     zha: string;
     zwave_js: string;
@@ -51,6 +55,7 @@ export interface IntegrationManifest {
         models?: string[];
     };
     integration_type?: IntegrationType;
+    categories?: string[];
     loggers?: string[];
     quality_scale?: "bronze" | "silver" | "gold" | "platinum" | "no_score" | "internal" | "legacy" | "custom";
     iot_class?: "assumed_state" | "calculated" | "cloud_polling" | "cloud_push" | "local_polling" | "local_push";
@@ -79,7 +84,7 @@ export declare const domainToName: (localize: LocalizeFunc, domain: string, mani
 export declare const fetchIntegrationManifests: (hass: HomeAssistant, integrations?: string[]) => Promise<IntegrationManifest[]>;
 export declare const fetchIntegrationManifestsCollection: (connection: Connection, setValue: (value: DomainManifestLookup) => void) => Promise<() => void>;
 export declare const fetchIntegrationManifest: (hass: Pick<HomeAssistant, "callWS">, integration: string) => Promise<IntegrationManifest>;
-export declare const fetchIntegrationSetups: (hass: HomeAssistant) => Promise<IntegrationSetup[]>;
+export declare const fetchIntegrationSetups: (callWS: HomeAssistant["callWS"]) => Promise<IntegrationSetup[]>;
 export declare const fetchIntegrationLogInfo: (conn: any) => any;
 export declare const setIntegrationLogLevel: (hass: HomeAssistant, integration: string, level: string, persistence: IntegrationLogPersistance) => Promise<unknown>;
 export declare const subscribeLogInfo: (conn: Connection, onChange: (devices: IntegrationLogInfo[]) => void) => import("home-assistant-js-websocket").UnsubscribeFunc;

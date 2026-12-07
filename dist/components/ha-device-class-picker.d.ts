@@ -13,12 +13,15 @@ export declare class HaDeviceClassPicker extends LitElement {
     helper?: string;
     disabled: boolean;
     required: boolean;
+    /** Unit of measurement: device classes that do not support it are listed last */
+    unit?: string;
     private _i18n?;
     private _loadedDomain?;
     protected willUpdate(): void;
     private get _value();
     private _deviceClassName;
     private _options;
+    private get _filtered();
     private _availableOptions;
     private _getItems;
     private _valueRenderer;

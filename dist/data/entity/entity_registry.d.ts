@@ -1,5 +1,5 @@
 import type { Connection } from "home-assistant-js-websocket";
-import type { HomeAssistant } from "../../types";
+import type { HomeAssistant, HomeAssistantApi } from "../../types";
 import type { LightColor } from "../light";
 import type { NextNamePart, RegistryEntry } from "../registry";
 import type { Segment } from "../vacuum";
@@ -165,9 +165,9 @@ export declare const findBatteryChargingEntity: <T extends {
     entity_id: string;
 }>(states: HomeAssistant["states"], entities: T[]) => T | undefined;
 export declare const computeEntityRegistryName: (hass: HomeAssistant, entry: EntityRegistryEntry) => string | null;
-export declare const getExtendedEntityRegistryEntry: (hass: Pick<HomeAssistant, "callWS">, entityId: string) => Promise<ExtEntityRegistryEntry>;
+export declare const getExtendedEntityRegistryEntry: (callWS: HomeAssistant["callWS"], entityId: string) => Promise<ExtEntityRegistryEntry>;
 export declare const getExtendedEntityRegistryEntries: (hass: HomeAssistant, entityIds: string[]) => Promise<Record<string, ExtEntityRegistryEntry | null>>;
-export declare const updateEntityRegistryEntry: (hass: Pick<HomeAssistant, "callWS">, entityId: string, updates: Partial<EntityRegistryEntryUpdateParams>) => Promise<UpdateEntityRegistryEntryResult>;
+export declare const updateEntityRegistryEntry: (callWS: HomeAssistantApi["callWS"], entityId: string, updates: Partial<EntityRegistryEntryUpdateParams>) => Promise<UpdateEntityRegistryEntryResult>;
 export declare const removeEntityRegistryEntry: (hass: HomeAssistant, entityId: string) => Promise<void>;
 export declare const fetchEntityRegistry: (conn: Connection) => Promise<EntityRegistryEntry[]>;
 export declare const fetchEntityRegistryDisplay: (conn: Connection) => Promise<EntityRegistryDisplayEntryResponse>;
@@ -176,4 +176,13 @@ export declare const sortEntityRegistryByName: (entries: EntityRegistryEntry[], 
 export declare const entityRegistryByEntityId: import("memoize-one").MemoizedFn<(entries: EntityRegistryEntry[]) => Record<string, EntityRegistryEntry>>;
 export declare const entityRegistryById: import("memoize-one").MemoizedFn<(entries: EntityRegistryEntry[]) => Record<string, EntityRegistryEntry>>;
 export declare const getEntityPlatformLookup: (entities: EntityRegistryEntry[]) => Record<string, string>;
-export declare const getAutomaticEntityIds: (hass: HomeAssistant, entity_ids: string[]) => Promise<Record<string, string>>;
+export interface AutomaticEntityIdOverrides {
+    name?: string | null;
+    area_id?: string | null;
+}
+export declare const getAutomaticEntityIds: (callWS: HomeAssistantApi["callWS"], entity_ids: string[], overrides?: Record<string, AutomaticEntityIdOverrides>) => Promise<Record<string, string>>;
+/**
+ * Set the area of entities and regenerate their entity IDs, which can include
+ * the area. Returns the entity ID of each entity after the change.
+ */
+export declare const updateEntitiesArea: (callWS: HomeAssistantApi["callWS"], entityIds: string[], areaId: string) => Promise<Record<string, string>>;

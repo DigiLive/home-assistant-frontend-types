@@ -45,6 +45,7 @@ declare class DialogZWaveJSAddNode extends LitElement {
     private _newDeviceSubscription?;
     private _subscribedEntityRegistry?;
     protected render(): typeof nothing | TemplateResult<1>;
+    private _headerText;
     private _renderHeader;
     private _renderStepContent;
     private _renderStepActions;

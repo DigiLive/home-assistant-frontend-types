@@ -8,6 +8,7 @@ import "./ha-markdown";
 import "./ha-selector/ha-selector";
 import "./ha-service-picker";
 import "./ha-service-section-icon";
+import "./ha-input-helper-text";
 import "./ha-settings-row";
 import "./ha-yaml-editor";
 export declare class HaServiceControl extends LitElement {
@@ -22,6 +23,12 @@ export declare class HaServiceControl extends LitElement {
     showServiceId: boolean;
     hidePicker: boolean;
     hideDescription: boolean;
+    /** Error shown below the target picker. */
+    targetError?: string;
+    /** Errors shown below the data fields, keyed by field. */
+    dataErrors?: Record<string, string>;
+    /** Error of the data as a whole. */
+    dataError?: string;
     private _value;
     private _checkedKeys;
     private _manifest?;
@@ -30,12 +37,15 @@ export declare class HaServiceControl extends LitElement {
     protected willUpdate(changedProperties: PropertyValues<this>): void;
     private _getServiceInfo;
     private _getTargetedEntities;
+    private _targetEntitiesForService;
     private _filterField;
     private _targetSelector;
     protected render(): import("lit-html").TemplateResult<1>;
     private _getSectionDescription;
     private _hasFilteredFields;
     private _renderField;
+    private _unshownErrors;
+    private _renderError;
     private _selectorContext;
     private _localizeValueCallback;
     private _toggleCheckbox;

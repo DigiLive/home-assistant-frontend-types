@@ -8,6 +8,7 @@ export declare class HuiEnergyGraphCardEditor extends LitElement implements Love
     private _config?;
     setConfig(config: EnergyCardBaseConfig | EnergyCardConfig | EnergyDistributionCardConfig | PowerSourcesGraphCardConfig): void;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
+    private _schema;
     private _valueChanged;
     private _computeHelperCallback;
     private _computeLabelCallback;

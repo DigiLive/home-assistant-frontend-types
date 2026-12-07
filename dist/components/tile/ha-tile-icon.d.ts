@@ -1,4 +1,4 @@
-import type { TemplateResult } from "lit";
+import type { PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import type { ActionHandlerOptions } from "../../data/lovelace/action_handler";
 import "../ha-icon";
@@ -27,6 +27,7 @@ export declare class HaTileIcon extends LitElement {
     accessibleLabel?: string;
     actionHandlerOptions?: ActionHandlerOptions;
     private _renderIcon;
+    protected updated(changedProps: PropertyValues<this>): void;
     protected render(): TemplateResult;
     static styles: import("lit").CSSResult;
 }

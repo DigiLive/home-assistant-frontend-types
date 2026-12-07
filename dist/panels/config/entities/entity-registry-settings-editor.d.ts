@@ -5,6 +5,7 @@ import "../../../components/entity/ha-entity-picker";
 import "../../../components/ha-alert";
 import "../../../components/ha-area-picker";
 import "../../../components/ha-color-picker";
+import "../../../components/ha-domain-icon";
 import "../../../components/ha-dropdown-item";
 import "../../../components/ha-icon";
 import "../../../components/ha-icon-button";
@@ -15,6 +16,7 @@ import "../../../components/ha-state-icon";
 import "../../../components/ha-switch";
 import "../../../components/input/ha-input";
 import "../../../components/item/ha-list-item-button";
+import "../../../components/item/ha-list-item-switch";
 import "../../../components/item/ha-row-item";
 import "../../../components/list/ha-list-base";
 import type { ConfigEntry } from "../../../data/config_entries";
@@ -30,7 +32,7 @@ export interface EntitySettingsState {
     entityId: string;
     areaId: string | null;
     labels: string[];
-    deviceClass: string | undefined;
+    deviceClass: string | null;
     disabledBy: EntityRegistryEntry["disabled_by"];
     hiddenBy: EntityRegistryEntry["hidden_by"];
     unitOfMeasurement: string | null | undefined;
@@ -57,7 +59,7 @@ export declare class EntityRegistrySettingsEditor extends LitElement {
     private _isMainEntity;
     private _icon;
     private _entityId;
-    private _deviceClass?;
+    private _deviceClass;
     private _switchAsDomain;
     private _switchAsInvert;
     private _areaId?;
@@ -82,9 +84,8 @@ export declare class EntityRegistrySettingsEditor extends LitElement {
     private _noDeviceArea?;
     private _mainEntityWithOwnArea;
     private _origEntityId;
-    private _deviceClassOptions?;
     protected willUpdate(changedProperties: PropertyValues<this>): void;
-    private _hideDeviceClassOverride;
+    private _showDeviceClassSelect;
     private _precisionLabel;
     private _isInvalidDefaultCode;
     protected updated(changedProps: PropertyValues): Promise<void>;
@@ -125,6 +126,12 @@ export declare class EntityRegistrySettingsEditor extends LitElement {
     private get _entryName();
     private get _useDeviceArea();
     private get _originalName();
+    private get _originalDeviceClass();
+    private get _effectiveDeviceClass();
+    private _renderDeviceClassSelect;
+    private _renderDeviceClassItem;
+    private _deviceClassOptions;
+    private _previewStateObj;
     private _restoreName;
     private _computeAreaId;
     private _computeName;
@@ -133,7 +140,6 @@ export declare class EntityRegistrySettingsEditor extends LitElement {
     private _handleVacuumSegmentMappingClicked;
     private _showOptionsFlow;
     private _switchAsDomainsSorted;
-    private _deviceClassesSorted;
     private _switchAsLabel;
     static get styles(): CSSResultGroup;
 }

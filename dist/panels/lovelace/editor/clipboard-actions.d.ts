@@ -1,8 +1,8 @@
+import type { ConfigPath } from "../../../common/util/config-path";
 import type { LocalizeFunc } from "../../../common/translations/localize";
 import type { LovelaceBadgeConfig } from "../../../data/lovelace/config/badge";
 import type { LovelaceCardConfig } from "../../../data/lovelace/config/card";
 import type { Lovelace } from "../types";
-import type { LovelacePath } from "./lovelace-path";
 interface ClipboardItemConfigs {
     card: LovelaceCardConfig;
     badge: LovelaceBadgeConfig;
@@ -10,14 +10,14 @@ interface ClipboardItemConfigs {
 export type ClipboardItemType = keyof ClipboardItemConfigs;
 export interface ClipboardActionParams<K extends ClipboardItemType> {
     type: K;
-    path: LovelacePath;
+    path: ConfigPath;
     config: ClipboardItemConfigs[K];
     setClipboard: (config: ClipboardItemConfigs[K]) => void;
 }
 export declare function performCopy<K extends ClipboardItemType>(localize: LocalizeFunc, lovelace: Lovelace, { type, config, setClipboard }: ClipboardActionParams<K>): void;
 export interface PasteParams<K extends ClipboardItemType> {
     type: K;
-    path: LovelacePath;
+    path: ConfigPath;
     config: ClipboardItemConfigs[K];
     replace?: boolean;
 }

@@ -103,7 +103,7 @@ export declare const matterShareRemainingSeconds: (timeout: number | null | unde
 /** Rejects with `{code, message}`; `code` is `canceled` when the user backed out. */
 export declare const shareMatterDeviceExternal: (hass: HomeAssistant, params: MatterShareDeviceParams) => Promise<Record<string, never>>;
 export declare const startExternalCommissioning: (hass: HomeAssistant) => Promise<void>;
-export declare const watchForNewMatterDevice: (hass: HomeAssistant, callback: (device: DeviceRegistryEntry) => void) => UnsubscribeFunc;
+export declare const watchForNewMatterDevice: (hass: HomeAssistant, callback: (device: DeviceRegistryEntry, existing: boolean) => void) => UnsubscribeFunc;
 export declare const redirectOnNewMatterDevice: (hass: HomeAssistant, callback?: () => void) => UnsubscribeFunc;
 export declare const addMatterDevice: (hass: HomeAssistant) => void;
 export declare const commissionMatterDevice: (hass: HomeAssistant, code: string, networkOnly: boolean) => Promise<void>;

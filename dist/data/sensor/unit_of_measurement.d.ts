@@ -24,4 +24,22 @@ export declare const computeSelectorUnits: (config?: {
     filter_device_class?: ClassFilter;
     filter_state_class?: ClassFilter;
 }) => (string | null)[] | undefined;
+export interface UnitDeviceClasses {
+    /** Device classes whose unit table contains the unit */
+    matching: string[];
+    /** Numeric device classes without a unit table (e.g. `monetary`), which accept any unit */
+    unrestricted: string[];
+}
+/**
+ * Compute which device classes of a domain accept a unit. A custom unit is in
+ * no unit table, so only the device classes without a unit table accept it.
+ *
+ * @returns `undefined` when nothing is filtered: no unit, or a domain without units
+ */
+export declare const computeUnitDeviceClasses: (domain: string | undefined, unit: string | null | undefined) => UnitDeviceClasses | undefined;
+/**
+ * The device class to preselect for a unit: the only one whose unit table
+ * contains it.
+ */
+export declare const computeDeviceClassForUnit: (domain: string | undefined, unit: string | null | undefined) => string | undefined;
 export {};

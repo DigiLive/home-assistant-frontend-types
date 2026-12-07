@@ -1,3 +1,4 @@
+import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
 import "../../../../components/chart/ha-chart-base";
 import "../../../../components/ha-card";
@@ -17,6 +18,8 @@ export declare class HuiEnergySolarGraphCard extends LitElement implements Lovel
     private _compareStart?;
     private _compareEnd?;
     private _total?;
+    private _data?;
+    private _forecastsRequest;
     private _i18n;
     private _hassConfig;
     private _api;
@@ -26,10 +29,12 @@ export declare class HuiEnergySolarGraphCard extends LitElement implements Lovel
     constructor();
     getCardSize(): Promise<number> | number;
     setConfig(config: EnergySolarGraphCardConfig): void;
+    protected willUpdate(changedProps: PropertyValues): void;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     private _formatTotal;
     private _createOptions;
-    private _getStatistics;
+    private _fetchForecasts;
+    private _processStatistics;
     static styles: import("lit").CSSResult;
 }
 declare global {

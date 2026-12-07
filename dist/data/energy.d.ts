@@ -8,7 +8,6 @@ export declare function validateEnergyCollectionKey(key: string | undefined): vo
 export declare const emptyGridSourceEnergyPreference: () => GridSourceTypeEnergyPreference;
 export declare const emptySolarEnergyPreference: () => SolarSourceTypeEnergyPreference;
 export declare const emptyHomeEnergyPreference: () => HomeSourceTypeEnergyPreference;
-export declare const emptyBatteryEnergyPreference: () => BatterySourceTypeEnergyPreference;
 export declare const emptyGasEnergyPreference: () => GasSourceTypeEnergyPreference;
 export declare const emptyWaterEnergyPreference: () => WaterSourceTypeEnergyPreference;
 interface EnergySolarForecast {
@@ -44,7 +43,6 @@ export interface GridSourceTypeEnergyPreference {
     number_energy_price_export: number | null;
     stat_rate?: string;
     power_config?: PowerConfig;
-    cost_adjustment_day: number;
     name?: string;
 }
 export interface SolarSourceTypeEnergyPreference {
@@ -60,7 +58,7 @@ export interface HomeSourceTypeEnergyPreference {
     stat_rate?: string;
     name?: string;
 }
-export interface BatterySourceTypeEnergyPreference {
+export interface BatteryTotalsSourceTypeEnergyPreference {
     type: "battery";
     stat_energy_from: string;
     stat_energy_to: string;
@@ -68,8 +66,50 @@ export interface BatterySourceTypeEnergyPreference {
     power_config?: PowerConfig;
     stat_soc?: string;
     capacity?: number;
+    entity_capacity?: string;
     name?: string;
 }
+export interface BatteryDirectionsPowerConfig {
+    stat_rate_from_grid?: string;
+    stat_rate_from_solar?: string;
+    stat_rate_to_home?: string;
+    stat_rate_to_grid?: string;
+}
+export interface BatteryDirectionsSourceTypeEnergyPreference {
+    type: "battery";
+    stat_energy_from?: undefined;
+    stat_energy_to?: undefined;
+    stat_energy_from_grid?: string;
+    stat_energy_from_solar?: string;
+    stat_energy_to_home?: string;
+    stat_energy_to_grid?: string;
+    stat_rate?: string;
+    power_config?: BatteryDirectionsPowerConfig;
+    stat_soc?: string;
+    capacity?: number;
+    entity_capacity?: string;
+    name?: string;
+}
+export type BatterySourceTypeEnergyPreference = BatteryTotalsSourceTypeEnergyPreference | BatteryDirectionsSourceTypeEnergyPreference;
+export interface BatteryFlowStatIds {
+    grid_to_battery?: string;
+    solar_to_battery?: string;
+    battery_to_home?: string;
+    battery_to_grid?: string;
+}
+export declare const BATTERY_FLOW_KEYS: readonly ["grid_to_battery", "solar_to_battery", "battery_to_home", "battery_to_grid"];
+export declare const isBatteryDirections: (source: BatterySourceTypeEnergyPreference) => source is BatteryDirectionsSourceTypeEnergyPreference;
+/** The direction statistics, or undefined for a battery configured with totals. */
+export declare const getBatteryFlowStatIds: (source: BatterySourceTypeEnergyPreference) => BatteryFlowStatIds | undefined;
+/** The direction power sensors, or undefined for a battery configured with totals. */
+export declare const getBatteryFlowPowerIds: (source: BatterySourceTypeEnergyPreference) => BatteryFlowStatIds | undefined;
+/** Statistics whose sum is the energy going into and coming out of the battery. */
+export declare const getBatteryEnergyStatIds: (source: BatterySourceTypeEnergyPreference) => {
+    charge: string[];
+    discharge: string[];
+};
+/** Identifies a battery in page keys and lookups. */
+export declare const getBatteryPrimaryStat: (source: BatterySourceTypeEnergyPreference) => string;
 export interface GasSourceTypeEnergyPreference {
     type: "gas";
     stat_energy_from: string;
@@ -95,6 +135,7 @@ export interface EnergyPreferences {
     energy_sources: EnergySource[];
     device_consumption: DeviceConsumptionEnergyPreference[];
     device_consumption_water: DeviceConsumptionEnergyPreference[];
+    device_consumption_gas: DeviceConsumptionEnergyPreference[];
 }
 export declare const EMPTY_PREFERENCES: EnergyPreferences;
 export interface EnergyInfo {
@@ -110,6 +151,7 @@ export interface EnergyPreferencesValidation {
     energy_sources: EnergyValidationIssue[][];
     device_consumption: EnergyValidationIssue[][];
     device_consumption_water: EnergyValidationIssue[][];
+    device_consumption_gas: EnergyValidationIssue[][];
 }
 export declare const getEnergyInfo: (callWS: HomeAssistant["callWS"]) => Promise<EnergyInfo>;
 export declare const getEnergyPreferenceValidation: (hass: HomeAssistant) => Promise<EnergyPreferencesValidation>;
@@ -126,6 +168,8 @@ export interface EnergySourceByType {
     water?: WaterSourceTypeEnergyPreference[];
 }
 export declare const energySourcesByType: (prefs: EnergyPreferences) => EnergySourceByType;
+/** Import cost minus export compensation, or undefined without cost data. */
+export declare const calculateGridNetCost: (sources: GridSourceTypeEnergyPreference[], info: EnergyInfo, stats: Statistics) => number | undefined;
 /**
  * Display name of an individual device. A name set by the user always wins;
  * otherwise the device is named like an entity without the entity part, so
@@ -137,13 +181,20 @@ export declare const energySourcesByType: (prefs: EnergyPreferences) => EnergySo
  * `computeAmbiguousEnergyDevices`.
  */
 export declare const computeEnergyLabel: (states: HomeAssistant["states"], formatEntityName: HomeAssistant["formatEntityName"], statisticId: string, statisticsMetaData?: StatisticsMetaData, customName?: string, includeEntityName?: boolean) => string;
+/**
+ * Name that cards show as "<name> charged" and "<name> discharged". Unnamed
+ * batteries configured with totals are labelled by each statistic instead.
+ */
+export declare const getBatteryName: (states: HomeAssistant["states"], formatEntityName: HomeAssistant["formatEntityName"], source: BatterySourceTypeEnergyPreference, statsMetadata?: Record<string, StatisticsMetaData>) => string | undefined;
 export declare const computeEnergyStatisticArea: (registries: HomeAssistantRegistries, statisticId: string) => string | undefined;
 /**
  * Statistic ids of the devices that would share their label with another
  * device in the same list, which happens when one device has several meters of
  * the same type. Those are named with the entity name as well, so they stay
  * apart in the charts. Lists hold one type of device, so an energy meter and a
- * water meter of one device never collide.
+ * water meter of one device never collide. Separate devices that only share
+ * a name keep their label when their entity names match too, since adding
+ * those would not tell them apart, unless a custom name takes the same label.
  */
 export declare const computeAmbiguousEnergyDevices: (states: HomeAssistant["states"], formatEntityName: HomeAssistant["formatEntityName"], devices: Partial<DeviceConsumptionEnergyPreference>[], statisticKey?: "stat_consumption" | "stat_rate") => Set<string>;
 /**
@@ -158,6 +209,7 @@ export interface EnergyData {
     startCompare?: Date;
     endCompare?: Date;
     compareMode?: CompareMode;
+    combineSources?: boolean;
     prefs: EnergyPreferences;
     info: EnergyInfo;
     stats: Statistics;
@@ -181,16 +233,21 @@ export interface EnergyCollection extends Omit<Collection<EnergyData>, "state"> 
     start: Date;
     end?: Date;
     compare?: CompareMode;
+    combineSources?: boolean;
     prefs?: EnergyPreferences;
     clearPrefs(): void;
     setPeriod(newStart: Date, newEnd?: Date): void;
     setCompare(compare: CompareMode): void;
+    setCombineSources(combine: boolean): void;
+    setDefaultCombineSources(combine: boolean): void;
     isActive(): boolean;
     _refreshTimeout?: number;
     _updatePeriodTimeout?: number;
     _active: number;
 }
 export declare const getEnergyDefaultPeriodStorageKey: (panelUrl: string, collectionKey?: string) => string;
+export declare const getEnergyCombineSourcesStorageKey: (panelUrl: string, collectionKey?: string) => string;
+export declare const hasCombinableEnergySources: (prefs: EnergyPreferences, types?: EnergySource["type"][]) => boolean;
 export declare const getEnergyFirstStatisticAt: (now: Date, locale: HomeAssistant["locale"], config: HomeAssistant["config"]) => Date;
 export declare const shouldFallbackEnergyPeriodToYesterday: (midnightRollover: boolean, now: Date, locale: HomeAssistant["locale"], config: HomeAssistant["config"]) => boolean;
 export declare const getEnergyLiveDayPeriod: (midnightRollover: boolean, now: Date, locale: HomeAssistant["locale"], config: HomeAssistant["config"], currentStart: Date) => {
@@ -213,7 +270,7 @@ export declare const getEnergyDataCollection: (connection: Connection, options: 
 export declare const getEnergySolarForecasts: (callWS: HomeAssistant["callWS"]) => Promise<EnergySolarForecasts>;
 declare const energyGasUnitClass: readonly ["volume", "energy"];
 export type EnergyGasUnitClass = (typeof energyGasUnitClass)[number];
-export declare const getEnergyGasUnitClass: (prefs: EnergyPreferences, excludeSource?: string, statisticsMetaData?: Record<string, StatisticsMetaData>) => EnergyGasUnitClass | undefined;
+export declare const getEnergyGasUnitClass: (prefs: EnergyPreferences, excludeSource?: string, statisticsMetaData?: Record<string, StatisticsMetaData>, excludeFrom?: "source" | "device") => EnergyGasUnitClass | undefined;
 export declare const energyStatisticHelpUrl = "/docs/energy/faq/#troubleshooting-missing-entities";
 export interface EnergySumData {
     to_grid?: Record<number, number>;
@@ -222,6 +279,12 @@ export interface EnergySumData {
     from_battery?: Record<number, number>;
     solar?: Record<number, number>;
     home?: Record<number, number>;
+    grid_to_battery?: Record<number, number>;
+    solar_to_battery?: Record<number, number>;
+    battery_to_home?: Record<number, number>;
+    battery_to_grid?: Record<number, number>;
+    to_battery_totals?: Record<number, number>;
+    from_battery_totals?: Record<number, number>;
     total: {
         to_grid?: number;
         from_grid?: number;
@@ -229,6 +292,12 @@ export interface EnergySumData {
         from_battery?: number;
         solar?: number;
         home?: number;
+        grid_to_battery?: number;
+        solar_to_battery?: number;
+        battery_to_home?: number;
+        battery_to_grid?: number;
+        to_battery_totals?: number;
+        from_battery_totals?: number;
     };
     timestamps: number[];
 }
@@ -260,13 +329,14 @@ export declare const computeConsumptionData: import("memoize-one").MemoizedFn<(d
     consumption: EnergyConsumptionData;
     compareConsumption?: EnergyConsumptionData;
 }>;
-export declare const computeConsumptionSingle: (data: {
+interface ConsumptionInput {
     from_grid: number | undefined;
     to_grid: number | undefined;
     solar: number | undefined;
     to_battery: number | undefined;
     from_battery: number | undefined;
-}) => {
+}
+interface ConsumptionResult {
     grid_to_battery: number;
     battery_to_grid: number;
     solar_to_battery: number;
@@ -275,7 +345,19 @@ export declare const computeConsumptionSingle: (data: {
     used_grid: number;
     used_battery: number;
     used_total: number;
-};
+}
+export type MeasuredBatteryFlows = Record<(typeof BATTERY_FLOW_KEYS)[number], number | undefined>;
+/**
+ * Splits the energy or power of one period into flows. Batteries with
+ * direction statistics pass them in `measured`, and `to_battery` and
+ * `from_battery` then only hold the batteries configured with totals.
+ * Measured flows are kept as they are; only the rest is estimated. Leave a
+ * meter undefined when it isn't configured, rather than 0.
+ */
+export declare const computeConsumptionSingle: (data: ConsumptionInput, options?: {
+    measured?: MeasuredBatteryFlows;
+    used_total?: number;
+}) => ConsumptionResult;
 export declare const formatConsumptionShort: (locale: HomeAssistant["locale"], consumption: number | null, unit: string, targetUnit?: string, displayPrecision?: number) => string;
 export declare const calculateSolarConsumedGauge: (hasBattery: boolean, data: EnergySumData) => number | undefined;
 export declare const FLOW_RATE_TO_LMIN: Record<string, number>;
@@ -297,6 +379,11 @@ export declare const computeTotalFlowRate: (sourceType: "gas" | "water", prefs: 
  * the preferred unit system: metric → L/min, imperial → gal/min.
  */
 export declare const formatFlowRateShort: (hassLocale: HomeAssistant["locale"], lengthUnitSystem: string, litersPerMin: number) => string;
+export type WaterGasResource = "water" | "gas";
+export declare const getWaterGasDevicesKey: (resource: WaterGasResource) => "device_consumption_gas" | "device_consumption_water";
+export declare const getWaterGasDevices: (prefs: EnergyPreferences, resource: WaterGasResource) => DeviceConsumptionEnergyPreference[];
+export declare const getFlowRateUnit: (resource: WaterGasResource, prefs: EnergyPreferences, states: HomeAssistant["states"]) => string | undefined;
+export declare const getFlowRateInUnit: (stateObj: HassEntity | undefined, unit: string) => number | undefined;
 /**
  * Get current power value from entity state, normalized to watts (W)
  * @param stateObj - The entity state object to get power value from

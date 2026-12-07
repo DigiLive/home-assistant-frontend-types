@@ -9,8 +9,9 @@ export declare const STATUS_ORDER: readonly ["pending-restart", "pending-upgrade
 export declare const STATUS_FILTER = "status";
 export declare const TYPE_FILTER = "type";
 export declare const SOURCE_FILTER = "source";
+export declare const INTEGRATION_CATEGORY_FILTER = "integration_category";
 export declare const SOURCE_ORDER: readonly ["catalog", "custom"];
-export type RepositoryFilters = Partial<Record<typeof STATUS_FILTER | typeof TYPE_FILTER | typeof SOURCE_FILTER, string[]>>;
+export type RepositoryFilters = Partial<Record<typeof STATUS_FILTER | typeof TYPE_FILTER | typeof SOURCE_FILTER | typeof INTEGRATION_CATEGORY_FILTER, string[]>>;
 export interface MarketplaceRepository extends RepositoryBase {
     update_skipped?: boolean;
 }
@@ -18,7 +19,8 @@ export declare const marketplaceUpdateEntityIds: (entities: HomeAssistant["entit
 export declare const skippedUpdateRepositories: (entityIds: string[], entities: HomeAssistant["entities"], devices: HomeAssistant["devices"], states: HassEntities) => string[];
 export declare const applySkippedUpdates: (repositories: RepositoryBase[], skipped: string[]) => MarketplaceRepository[];
 export declare const statusesOfTab: (tab: MarketplaceTab) => readonly (typeof STATUS_ORDER)[number][];
-export declare const filtersOfTab: (filters: RepositoryFilters, tab: MarketplaceTab) => RepositoryFilters;
+export declare const filtersOfTab: (filters: RepositoryFilters, tab: MarketplaceTab, integrationCategories?: readonly string[]) => RepositoryFilters;
+export declare const paneFilterOfTab: (previous: string[] | undefined, listed: readonly string[], picked?: string[]) => string[];
 export declare const statusFilterOfTab: (filters: RepositoryFilters, tab: MarketplaceTab, picked?: string[]) => string[];
 export declare const timestamp: (value: string | number) => number;
 export declare const filterRepositories: (repositories: RepositoryBase[], localize: LocalizeFunc, filters?: RepositoryFilters) => DataTableRowData[];

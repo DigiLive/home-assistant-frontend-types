@@ -1,7 +1,6 @@
 import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
-import "../../../../components/ha-switch";
-import "../../../../components/item/ha-list-item-base";
+import "../../../../components/item/ha-list-item-switch";
 import "../../../../components/list/ha-list-base";
 import "../../../../components/user/ha-user-badge";
 import type { LovelaceViewConfig, ShowViewConfig } from "../../../../data/lovelace/config/view";

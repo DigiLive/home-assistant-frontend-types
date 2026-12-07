@@ -40,7 +40,7 @@ export declare const computeExclusionsPerTarget: (explained: TargetExplanation, 
  * expand the groups a target names, triggers and conditions don't, so
  * `expandGroup` follows what the target is used for.
  */
-export declare const resolveItemExclusions: (hass: HomeAssistant, item: TargetItem, exclude: HassServiceTarget | undefined, primaryEntitiesOnly?: boolean, expandGroup?: boolean) => Promise<TargetExclusion[]>;
+export declare const resolveItemExclusions: (callWS: HomeAssistant["callWS"], item: TargetItem, exclude: HassServiceTarget | undefined, primaryEntitiesOnly?: boolean, expandGroup?: boolean) => Promise<TargetExclusion[]>;
 /** `exclude` with `item` added, or unchanged if it is already in there. */
 export declare const addToExclude: (exclude: HassServiceTarget | undefined, item: TargetItem) => HassServiceTarget;
 /**

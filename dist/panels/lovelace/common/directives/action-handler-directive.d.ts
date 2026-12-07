@@ -24,6 +24,7 @@ declare class ActionHandler extends HTMLElement implements ActionHandlerType {
     protected timer?: number;
     protected held: boolean;
     private cancelled;
+    private touchStart?;
     private dblClickTimeout?;
     private dblClickTarget?;
     private resolved?;

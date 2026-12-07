@@ -1,3 +1,2 @@
-import type { HassEntity } from "home-assistant-js-websocket";
-import type { HomeAssistant } from "../../types";
-export declare const canToggleState: (hass: HomeAssistant, stateObj: HassEntity) => boolean;
+import type { HassEntities, HassEntity, HassServices } from "home-assistant-js-websocket";
+export declare const canToggleState: (states: HassEntities, services: HassServices, stateObj: HassEntity) => boolean;

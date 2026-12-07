@@ -1,7 +1,7 @@
 import type { PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "./ha-alert";
-declare class HaHLSPlayer extends LitElement {
+export declare class HaHLSPlayer extends LitElement {
     private _localize;
     private _config;
     private _api;
@@ -19,16 +19,22 @@ declare class HaHLSPlayer extends LitElement {
     private _videoEl;
     private _error?;
     private _errorIsFatal;
-    private _url;
+    private _url?;
     private _hlsPolyfillInstance?;
     private _exoPlayer;
+    private _exoPlayerResize;
     private static streamCount;
     private _hiddenCleanupTimeout?;
+    private _cleanUpCount;
     private _handleVisibilityChange;
+    /** The video that plays the stream, undefined while the app plays it. */
+    get videoElement(): HTMLVideoElement | undefined;
     connectedCallback(): void;
     disconnectedCallback(): void;
     protected render(): TemplateResult;
     protected updated(changedProps: PropertyValues<this>): void;
+    /** Starts the stream again, replacing a start that is still pending. */
+    private _restartHls;
     private _getStreamUrlFromEntityId;
     private _startHls;
     private _renderHLSExoPlayer;
@@ -45,8 +51,12 @@ declare class HaHLSPlayer extends LitElement {
     static styles: import("lit").CSSResult;
 }
 declare global {
+    interface HASSDomEvents {
+        "exoplayer-changed": {
+            active: boolean;
+        };
+    }
     interface HTMLElementTagNameMap {
         "ha-hls-player": HaHLSPlayer;
     }
 }
-export {};

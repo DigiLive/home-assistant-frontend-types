@@ -101,6 +101,7 @@ export declare class HuiMapOverview extends LitElement {
     private _handleItemClick;
     private _handleBack;
     private _handleSettings;
+    private _handleDirections;
     static styles: import("lit").CSSResult;
 }
 declare global {

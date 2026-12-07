@@ -1,12 +1,8 @@
-import type { CSSResultGroup, PropertyValues, TemplateResult } from "lit";
+import type { CSSResultGroup, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "../../../../components/entity/ha-statistic-picker";
-import "../../../../components/ha-svg-icon";
-import "../../../../components/ha-tooltip";
-import "../../../../components/radio/ha-radio-group";
-import "../../../../components/radio/ha-radio-option";
+import "../../../../components/ha-select";
 import type { PowerConfig } from "../../../../data/energy";
-import type { HomeAssistant } from "../../../../types";
 import type { PowerType } from "./power-config";
 declare global {
     interface HASSDomEvents {
@@ -17,7 +13,6 @@ declare global {
     }
 }
 export declare class HaEnergyPowerConfig extends LitElement {
-    hass: HomeAssistant;
     powerType: PowerType;
     powerConfig: PowerConfig;
     excludeList?: string[];
@@ -31,11 +26,12 @@ export declare class HaEnergyPowerConfig extends LitElement {
      * power_from, power_to, helper_sensor_note, helper_sensor_in_use
      */
     localizeBaseKey: string;
+    private _localize;
+    private _api;
     private _powerUnits?;
-    protected willUpdate(changedProps: PropertyValues<this>): Promise<void>;
+    protected firstUpdated(): Promise<void>;
     private get _requiredError();
     protected render(): TemplateResult;
-    private _renderHelperSensorNote;
     private _renderHelperSensorInUse;
     private _showHelperSensor;
     private _handlePowerTypeChanged;

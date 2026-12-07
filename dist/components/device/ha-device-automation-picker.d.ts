@@ -10,6 +10,8 @@ export declare abstract class HaDeviceAutomationPicker<T extends DeviceAutomatio
     label?: string;
     deviceId?: string;
     value?: T;
+    invalid: boolean;
+    errorMessage?: string;
     private _automations?;
     private _renderEmpty;
     _entityReg: EntityRegistryEntry[];
@@ -18,6 +20,8 @@ export declare abstract class HaDeviceAutomationPicker<T extends DeviceAutomatio
     private _formatEntityName;
     private _api;
     protected get NO_AUTOMATION_TEXT(): string;
+    /** Error shown when the picked device has nothing to choose from. */
+    protected get NOT_SUPPORTED_TEXT(): string;
     private _localizeDeviceAutomation;
     private _fetchDeviceAutomations;
     private _createNoAutomation;

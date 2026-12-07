@@ -8,5 +8,6 @@ export interface ShowDialogHelperDetailParams {
         entryId?: string;
         entityId?: string;
     }) => void;
+    navigateToResult?: boolean;
 }
 export declare const showHelperDetailDialog: (element: HTMLElement, params: ShowDialogHelperDetailParams) => void;

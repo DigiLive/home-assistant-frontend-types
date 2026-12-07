@@ -1,16 +1,16 @@
 import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import "../../../components/ha-ripple";
 import "../../../components/ha-sortable";
 import "../../../components/ha-svg-icon";
 import "../components/hui-badge-edit-mode";
-import type { LovelacePath } from "../editor/lovelace-path";
 import type { Lovelace } from "../types";
 import type { HuiBadge } from "./hui-badge";
 export declare class HuiViewBadges extends LitElement {
     lovelace: Lovelace;
     badges: HuiBadge[];
-    path: LovelacePath;
+    path: ConfigPath;
     showAddLabel: boolean;
     private _localize;
     _dragging: boolean;

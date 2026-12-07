@@ -23,6 +23,8 @@ export declare class HaDevicePicker extends LitElement {
     label?: string;
     value?: string;
     helper?: string;
+    invalid: boolean;
+    errorMessage?: string;
     placeholder?: string;
     searchLabel?: string;
     createDomains?: string[];

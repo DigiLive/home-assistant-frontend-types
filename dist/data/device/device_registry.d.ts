@@ -1,4 +1,4 @@
-import type { HomeAssistant } from "../../types";
+import type { HomeAssistant, HomeAssistantApi } from "../../types";
 import type { ConfigEntry } from "../config_entries";
 import type { EntityRegistryDisplayEntry, EntityRegistryEntry } from "../entity/entity_registry";
 import type { NextNamePart, RegistryEntry } from "../registry";
@@ -107,7 +107,7 @@ export declare const fetchDeviceCompositeSplits: (connection: HomeAssistant["con
  */
 export declare const fetchLinkedDevices: (hass: Pick<HomeAssistant, "callWS">, deviceId: string) => Promise<string[]>;
 export declare const devicesInArea: (devices: DeviceRegistryEntry[], areaId: string) => DeviceRegistryEntry[];
-export declare const updateDeviceRegistryEntry: (hass: HomeAssistant, deviceId: string, updates: Partial<DeviceRegistryEntryMutableParams>) => Promise<DeviceRegistryEntry>;
+export declare const updateDeviceRegistryEntry: (callWS: HomeAssistantApi["callWS"], deviceId: string, updates: Partial<DeviceRegistryEntryMutableParams>) => Promise<DeviceRegistryEntry>;
 export declare const removeDeviceFromRegistry: (hass: HomeAssistant, deviceId: string) => Promise<null>;
 export declare const sortDeviceRegistryByName: (entries: DeviceRegistryEntry[], language: string) => DeviceRegistryEntry[];
 export declare const getDeviceEntityLookup: (entities: (EntityRegistryEntry | EntityRegistryDisplayEntry)[]) => DeviceEntityLookup;

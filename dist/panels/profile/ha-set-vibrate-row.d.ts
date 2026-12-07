@@ -1,7 +1,6 @@
 import type { TemplateResult } from "lit";
 import { LitElement } from "lit";
-import "../../components/ha-switch";
-import "../../components/item/ha-row-item";
+import "../../components/item/ha-list-item-switch";
 import type { HomeAssistant } from "../../types";
 declare class HaSetVibrateRow extends LitElement {
     hass: HomeAssistant;

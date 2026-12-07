@@ -8,6 +8,7 @@ export declare class HaIconButtonPrev extends LitElement {
     target?: "_blank" | "_parent" | "_self" | "_top";
     rel?: string;
     download?: string;
+    static shadowRootOptions: ShadowRootInit;
     private _icon;
     private _localize;
     protected render(): TemplateResult;

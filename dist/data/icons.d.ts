@@ -110,18 +110,25 @@ type ConditionIcons = Record<string, {
     condition: string;
     sections?: Record<string, string>;
 }>;
-export type IconCategory = "entity" | "entity_component" | "services" | "triggers" | "conditions";
+export type IconCategory = "entity" | "entity_component" | "services" | "triggers" | "conditions" | "integration_category";
+export type IntegrationCategoryIcons = Record<string, {
+    default: string;
+    subcategory?: Record<string, {
+        default: string;
+    }>;
+}>;
 interface CategoryType {
     entity: PlatformIcons;
     entity_component: ComponentIcons;
     services: ServiceIcons;
     triggers: TriggerIcons;
     conditions: ConditionIcons;
+    integration_category: IntegrationCategoryIcons;
 }
 export declare const getHassIcons: <T extends IconCategory>(connection: Connection, category: T, integration?: string) => Promise<IconResources<CategoryType[T]>>;
 export declare const getPlatformIcons: (hassConfig: HomeAssistant["config"], connection: Connection, integration: string, force?: boolean) => Promise<PlatformIcons | undefined>;
 export declare const getComponentIcons: (connection: Connection, hassConfig: HomeAssistant["config"], domain: string, force?: boolean) => Promise<ComponentIcons | undefined>;
-export declare const getCategoryIcons: <T extends Exclude<IconCategory, "entity" | "entity_component">>(connection: Connection, hassConfig: HomeAssistant["config"], category: T, domain?: string, force?: boolean) => Promise<CategoryType[T] | Record<string, CategoryType[T]> | undefined>;
+export declare const getCategoryIcons: <T extends Exclude<IconCategory, "entity" | "entity_component" | "integration_category">>(connection: Connection, hassConfig: HomeAssistant["config"], category: T, domain?: string, force?: boolean) => Promise<CategoryType[T] | Record<string, CategoryType[T]> | undefined>;
 export declare const getServiceIcons: (connection: Connection, hassConfig: HomeAssistant["config"], domain?: string, force?: boolean) => Promise<ServiceIcons | Record<string, ServiceIcons> | undefined>;
 export declare const getTriggerIcons: (connection: Connection, hassConfig: HomeAssistant["config"], domain?: string, force?: boolean) => Promise<TriggerIcons | Record<string, TriggerIcons> | undefined>;
 export declare const getConditionIcons: (connection: Connection, hassConfig: HomeAssistant["config"], domain?: string, force?: boolean) => Promise<ConditionIcons | Record<string, ConditionIcons> | undefined>;
@@ -133,4 +140,5 @@ export declare const conditionIcon: (connection: Connection, hassConfig: HomeAss
 export declare const serviceIcon: (connection: Connection, hassConfig: HomeAssistant["config"], service: string) => Promise<string | undefined>;
 export declare const serviceSectionIcon: (connection: Connection, hassConfig: HomeAssistant["config"], service: string, section: string) => Promise<string | undefined>;
 export declare const domainIcon: (connection: Connection, hassConfig: HomeAssistant["config"], domain: string, deviceClass?: string, state?: string) => Promise<string | undefined>;
+export declare const getIntegrationCategoryIcons: (connection: Connection) => Promise<IntegrationCategoryIcons | undefined>;
 export {};

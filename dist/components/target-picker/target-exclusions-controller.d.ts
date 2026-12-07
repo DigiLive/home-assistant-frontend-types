@@ -2,11 +2,9 @@ import type { ReactiveControllerHost } from "lit";
 import { ContextController } from "../../common/decorators/consume";
 import type { HaEntityPickerEntityFilterFunc } from "../../data/entity/entity";
 import { type HassServiceTargetWithExclude, type TargetItem } from "../../data/target";
-import type { HomeAssistant } from "../../types";
 import type { HaDevicePickerDeviceFilterFunc } from "../device/ha-device-picker";
 import { type TargetExclusion, type TargetExclusions } from "./target-exclusions";
 export type TargetExclusionsHost = ReactiveControllerHost & HTMLElement & {
-    hass: HomeAssistant;
     value?: HassServiceTargetWithExclude;
     allowExclude: boolean;
     primaryEntitiesOnly?: boolean;
@@ -29,6 +27,9 @@ export declare class TargetExclusionsController extends ContextController {
     complete: boolean;
     private _host;
     private _expandGroup?;
+    private _registries?;
+    private _callWS?;
+    private _states?;
     private _request;
     constructor(host: TargetExclusionsHost);
     protected contextUpdated(): void;
@@ -57,6 +58,7 @@ export declare class TargetExclusionsController extends ContextController {
      * another target too.
      */
     explainExclusion(targetKey: string, item: TargetItem): Promise<TargetExclusion | undefined>;
+    private get _ready();
     private _explain;
     private _update;
     private _keeps;

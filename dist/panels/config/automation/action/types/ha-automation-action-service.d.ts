@@ -14,6 +14,7 @@ export declare class HaServiceAction extends LitElement implements ActionElement
     narrow: boolean;
     private _action?;
     private _responseChecked;
+    private readonly _fieldErrors;
     static get defaultConfig(): ServiceAction;
     static checkUiSupport(localize: LocalizeFunc, action: ServiceAction): Error | undefined;
     protected willUpdate(changedProperties: PropertyValues<this>): void;

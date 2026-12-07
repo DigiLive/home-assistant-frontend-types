@@ -1,5 +1,6 @@
 import type { CSSResultGroup } from "lit";
 import { LitElement, nothing } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import "../../../components/ha-ripple";
 import "../../../components/ha-sortable";
 import type { LovelaceSectionElement } from "../../../data/lovelace";
@@ -7,12 +8,11 @@ import type { LovelaceSectionConfig } from "../../../data/lovelace/config/sectio
 import type { HomeAssistant } from "../../../types";
 import type { HuiCard } from "../cards/hui-card";
 import "../components/hui-card-edit-mode";
-import type { LovelacePath } from "../editor/lovelace-path";
 import type { Lovelace } from "../types";
 export declare class GridSection extends LitElement implements LovelaceSectionElement {
     hass: HomeAssistant;
     lovelace?: Lovelace;
-    path?: LovelacePath;
+    path?: ConfigPath;
     isStrategy: boolean;
     cards: HuiCard[];
     importOnly: boolean;

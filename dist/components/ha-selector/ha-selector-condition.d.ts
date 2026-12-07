@@ -8,6 +8,7 @@ export declare class HaConditionSelector extends LitElement {
     narrow: boolean;
     selector: ConditionSelector;
     value?: Condition;
+    name?: string;
     label?: string;
     disabled: boolean;
     private _conditionElement?;

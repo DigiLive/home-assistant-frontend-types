@@ -8,9 +8,8 @@ import "../../../../components/input/ha-input";
 import "../../../../components/radio/ha-radio-group";
 import "../../../../components/radio/ha-radio-option";
 import type { InputBoolean } from "../../../../data/input_boolean";
-import type { HomeAssistant } from "../../../../types";
 declare class HaInputBooleanForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _item?;

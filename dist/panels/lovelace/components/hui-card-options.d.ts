@@ -1,18 +1,18 @@
 import "@home-assistant/webawesome/dist/components/divider/divider";
 import type { CSSResultGroup, PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import "../../../components/ha-button";
 import "../../../components/ha-card";
 import "../../../components/ha-dropdown";
 import "../../../components/ha-dropdown-item";
 import "../../../components/ha-icon-button";
 import type { HomeAssistant } from "../../../types";
-import type { LovelacePath } from "../editor/lovelace-path";
 import type { Lovelace } from "../types";
 export declare class HuiCardOptions extends LitElement {
     hass?: HomeAssistant;
     lovelace?: Lovelace;
-    path?: LovelacePath;
+    path?: ConfigPath;
     private _assignedElements?;
     private _huiCards?;
     hidePosition: boolean;

@@ -11,6 +11,7 @@ export interface Integration {
     is_built_in?: boolean;
     overwrites_built_in?: boolean;
     single_config_entry?: boolean;
+    categories?: string[];
 }
 export type Integrations = Record<string, Integration>;
 export interface Brand {

@@ -1,7 +1,7 @@
 import type { HassEntity, HassEntityAttributeBase, HassEntityBase } from "home-assistant-js-websocket";
 import type { FormatEntityStateFunc } from "../common/translations/entity-state";
 import type { HaDurationData } from "../components/ha-duration-input";
-import type { HomeAssistant } from "../types";
+import type { HomeAssistant, HomeAssistantApi } from "../types";
 import type { FrontendLocaleData } from "./translation";
 export type TimerEntity = HassEntityBase & {
     attributes: HassEntityAttributeBase & {
@@ -31,7 +31,7 @@ export interface TimerMutableParams {
     restore: boolean;
 }
 export declare const fetchTimer: (hass: HomeAssistant) => Promise<Timer[]>;
-export declare const createTimer: (hass: HomeAssistant, values: TimerMutableParams) => Promise<Timer>;
+export declare const createTimer: (callWS: HomeAssistantApi["callWS"], values: TimerMutableParams) => Promise<Timer>;
 export declare const updateTimer: (hass: HomeAssistant, id: string, updates: Partial<TimerMutableParams>) => Promise<Timer>;
 export declare const deleteTimer: (hass: HomeAssistant, id: string) => Promise<unknown>;
 export declare const timerJustFinished: (oldStateObj: HassEntity | undefined, stateObj: HassEntity) => boolean;

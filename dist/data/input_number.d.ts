@@ -1,4 +1,4 @@
-import type { HomeAssistant } from "../types";
+import type { HomeAssistant, HomeAssistantApi } from "../types";
 export interface InputNumber {
     id: string;
     name: string;
@@ -23,6 +23,6 @@ export interface InputNumberMutableParams {
     unit_of_measurement?: string;
 }
 export declare const fetchInputNumber: (hass: HomeAssistant) => Promise<InputNumber[]>;
-export declare const createInputNumber: (hass: HomeAssistant, values: InputNumberMutableParams) => Promise<InputNumber>;
+export declare const createInputNumber: (callWS: HomeAssistantApi["callWS"], values: InputNumberMutableParams) => Promise<InputNumber>;
 export declare const updateInputNumber: (hass: HomeAssistant, id: string, updates: Partial<InputNumberMutableParams>) => Promise<InputNumber>;
 export declare const deleteInputNumber: (hass: HomeAssistant, id: string) => Promise<unknown>;

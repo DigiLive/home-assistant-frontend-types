@@ -19,3 +19,10 @@ export interface Themes {
     theme: string;
 }
 export declare const subscribeThemes: (conn: Connection, onChange: (themes: Themes) => void) => import("home-assistant-js-websocket").UnsubscribeFunc;
+/** `none`: the theme has no modes and fixed colors, applied on the light base. */
+export type ThemeModeSupport = "both" | "light" | "dark" | "none";
+export declare const getThemeModeSupport: (theme: Theme) => ThemeModeSupport;
+export declare const getThemeVariables: (theme: Theme, darkMode: boolean) => Partial<ThemeVars>;
+/** Setting any primary palette key counts as setting the primary color. */
+export declare const themeDefinesColor: (themeVariables: Partial<ThemeVars>, color: "primary" | "accent") => boolean;
+export declare const themeDefinesPrimaryPalette: (themeVariables: Partial<ThemeVars>) => boolean;

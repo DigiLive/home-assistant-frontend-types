@@ -35,6 +35,8 @@ declare class DialogMatterAddDevice extends LitElement {
     private _commissioningFinished;
     private _deviceAddedState;
     private _mainEntityFetched;
+    private _deviceExisted;
+    private _entityIdsAtOpen;
     private _unsub?;
     showDialog(): void;
     closeDialog(): void;
@@ -42,6 +44,7 @@ declare class DialogMatterAddDevice extends LitElement {
     private _maybeShowDeviceAdded;
     private _handleCommissionFinish;
     protected updated(changedProps: Map<string, unknown>): void;
+    private _entityIdsAddedTo;
     private _fetchMainEntity;
     private _dialogClosed;
     private _handleStepSelected;

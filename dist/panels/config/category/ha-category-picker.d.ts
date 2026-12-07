@@ -15,6 +15,7 @@ export declare class HaCategoryPicker extends LitElement {
     disabled: boolean;
     required: boolean;
     private _categories?;
+    private _loadFailed;
     private _picker?;
     private _pendingCategoryId?;
     private _unsubCategories?;
@@ -26,6 +27,8 @@ export declare class HaCategoryPicker extends LitElement {
     protected updated(changedProperties: PropertyValues): void;
     open(): Promise<void>;
     private _subscribeCategories;
+    private _refreshCategories;
+    private _retryCategories;
     private _unsubscribeCategories;
     private _categoryMap;
     private _computeValueRenderer;

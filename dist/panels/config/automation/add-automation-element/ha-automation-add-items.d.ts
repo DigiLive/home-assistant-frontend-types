@@ -1,8 +1,11 @@
 import { LitElement, type PropertyValues } from "lit";
+import "../../../../components/animation/ha-fade-in";
 import "../../../../components/ha-svg-icon";
 import "../../../../components/ha-tooltip";
 import "../../../../components/item/ha-list-item-button";
 import "../../../../components/list/ha-list-base";
+import "../../../../components/skeleton/ha-skeleton";
+import "../../../../components/skeleton/ha-skeleton-text";
 import type { ItemsSection } from "./types";
 type Target = [string, string | undefined, string | undefined];
 /**
@@ -17,6 +20,7 @@ type Target = [string, string | undefined, string | undefined];
 export declare class HaAutomationAddItems extends LitElement {
     items?: ItemsSection[];
     error?: string;
+    loadingLabel?: string;
     selectLabel: string;
     emptyLabel: string;
     target?: Target;

@@ -6,8 +6,10 @@ import "../../../../../components/ha-settings-row";
 import type { PlatformTrigger } from "../../../../../data/automation";
 import { type TriggerDescription } from "../../../../../data/trigger";
 import type { HomeAssistant } from "../../../../../types";
+import "../../../../../components/ha-input-helper-text";
 export declare class HaPlatformTrigger extends LitElement {
     protected _targetExpandGroup: boolean;
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: PlatformTrigger;
     description?: TriggerDescription;
@@ -18,6 +20,7 @@ export declare class HaPlatformTrigger extends LitElement {
     static get defaultConfig(): PlatformTrigger;
     protected willUpdate(changedProperties: PropertyValues<this>): void;
     protected render(): import("lit-html").TemplateResult<1>;
+    private _renderTargetError;
     private _targetSelector;
     private _renderField;
     private _generateContext;

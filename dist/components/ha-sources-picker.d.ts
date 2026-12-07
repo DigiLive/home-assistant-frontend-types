@@ -35,7 +35,6 @@ export declare const applySourceFilters: (entityIds: string[], filters: SourceFi
  * target picker counts them too.
  */
 export declare class HaSourcesPicker extends LitElement {
-    hass: HomeAssistant;
     value: HassServiceTarget;
     /** The filters the page applies, so the picker counts what they keep. */
     filters: SourceFilters;
@@ -44,6 +43,8 @@ export declare class HaSourcesPicker extends LitElement {
     /** Explains what the page shows while no target is picked. */
     description?: string;
     disabled: boolean;
+    private _states;
+    private _entities;
     protected render(): import("lit-html").TemplateResult<1>;
     private _activeFilter;
     private _targetsChanged;

@@ -5,6 +5,7 @@ import type { HomeAssistant } from "../../../../../types";
 import "../../trigger/ha-automation-trigger";
 import type { ActionElement } from "../ha-automation-action-row";
 export declare class HaWaitForTriggerAction extends LitElement implements ActionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     action: WaitForTriggerAction;
     disabled: boolean;

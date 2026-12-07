@@ -1,5 +1,7 @@
 import type { LocalizeFunc } from "../../../../../common/translations/localize";
 import type { Cluster, ZHADevice, ZHAGroup } from "../../../../../data/zha";
+import type { HomeAssistant } from "../../../../../types";
+export declare const getZHADeviceAreaName: (device: ZHADevice, areas: HomeAssistant["areas"], devices: HomeAssistant["devices"]) => string | undefined;
 export declare const formatAsPaddedHex: (value: string | number) => string;
 export declare const getIeeeTail: (ieee: string) => string;
 export declare const formatGreenPowerSrcId: (device: ZHADevice) => string | undefined;

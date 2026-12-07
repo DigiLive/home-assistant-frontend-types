@@ -1,4 +1,4 @@
-import type { HomeAssistant } from "../types";
+import type { HomeAssistant, HomeAssistantApi } from "../types";
 export interface InputButton {
     id: string;
     name: string;
@@ -9,6 +9,6 @@ export interface InputButtonMutableParams {
     icon: string;
 }
 export declare const fetchInputButton: (hass: HomeAssistant) => Promise<InputButton[]>;
-export declare const createInputButton: (hass: HomeAssistant, values: InputButtonMutableParams) => Promise<InputButton>;
+export declare const createInputButton: (callWS: HomeAssistantApi["callWS"], values: InputButtonMutableParams) => Promise<InputButton>;
 export declare const updateInputButton: (hass: HomeAssistant, id: string, updates: Partial<InputButtonMutableParams>) => Promise<InputButton>;
 export declare const deleteInputButton: (hass: HomeAssistant, id: string) => Promise<unknown>;

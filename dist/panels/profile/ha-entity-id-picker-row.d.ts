@@ -2,8 +2,7 @@ import type { TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "../../components/ha-alert";
 import "../../components/ha-card";
-import "../../components/ha-switch";
-import "../../components/item/ha-row-item";
+import "../../components/item/ha-list-item-switch";
 import type { CoreFrontendUserData } from "../../data/frontend";
 import type { HomeAssistant } from "../../types";
 declare class EntityIdPickerRow extends LitElement {

@@ -45,6 +45,8 @@ export declare class PictureElementsEditorPreviewController implements ReactiveC
     private _position;
     pointerMove: (ev: PointerEvent) => void;
     pointerUp: (ev: PointerEvent) => void;
+    private _sameAnchors;
+    private _placeSelected;
     pointerCancel: (ev: PointerEvent) => void;
     private _endPress;
     keyDown: {

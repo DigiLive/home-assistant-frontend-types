@@ -1,3 +1,4 @@
+import { type SystemLogLevel } from "../../data/system_log";
 import { type QueryParamValues, type SearchParamsSource } from "./query-params";
 export declare const DEFAULT_LOG_PROVIDER = "core";
 export declare const logSearchQueryParamConfig: {
@@ -5,7 +6,7 @@ export declare const logSearchQueryParamConfig: {
 };
 export declare const logsQueryParamConfig: {
     readonly string: readonly ["provider", "search", "filter"];
-    readonly list: readonly ["integration"];
+    readonly list: readonly ["integration", "level"];
     readonly boolean: readonly [{
         readonly key: "raw";
         readonly trueValue: "1";
@@ -16,6 +17,7 @@ export interface LogsState {
     provider: string;
     search: string;
     integrations: string[];
+    levels: SystemLogLevel[];
     raw: boolean;
 }
 export declare const DEFAULT_LOGS_STATE: LogsState;

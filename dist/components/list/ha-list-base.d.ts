@@ -51,6 +51,7 @@ export declare class HaListBase extends LitElement {
     protected hasFocusableItem: boolean;
     private _activeItem?;
     private _unbindKeys?;
+    private _listItemsUpdatePending;
     connectedCallback(): void;
     disconnectedCallback(): void;
     focus(options?: FocusOptions): void;
@@ -65,6 +66,11 @@ export declare class HaListBase extends LitElement {
     /** Clear the active row, so no row is marked `active`. */
     clearActiveItem(): void;
     setActiveItemIndex(index: number, focusItem?: boolean): void;
+    /**
+     * Run `updateListItems()` once after the current task, so rows that change
+     * their focusability together cause a single update.
+     */
+    requestListItemsUpdate(): void;
     /**
      * Hook called whenever the items array has changed. Subclasses can override
      * to layer in extra bookkeeping (e.g. selection state sync).

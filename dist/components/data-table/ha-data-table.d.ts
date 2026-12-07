@@ -130,6 +130,7 @@ export declare class HaDataTable extends LitElement {
     private _renderMainValue;
     private _countRows;
     private _renderRow;
+    private _rowCheckboxLabel;
     private _isColumnVisible;
     private _isSecondaryColumnVisible;
     private _hasCellValue;

@@ -2,6 +2,7 @@ import type { TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "../ha-icon-button";
 export declare class HaAutomationRow extends LitElement {
+    private _localize;
     leftChevron: boolean;
     collapsed: boolean;
     selected: boolean;
@@ -10,7 +11,11 @@ export declare class HaAutomationRow extends LitElement {
     buildingBlock: boolean;
     highlight?: boolean;
     dim: boolean;
+    /** Makes the row a link, with the icons slot outside of it */
+    href?: string;
+    error: boolean;
     private _rowElement?;
+    private _linkElement?;
     protected render(): TemplateResult;
     private _handleExpand;
     private _handleKeydown;

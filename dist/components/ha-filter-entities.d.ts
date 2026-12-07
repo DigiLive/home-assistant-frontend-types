@@ -1,13 +1,12 @@
 import type { CSSResultGroup, PropertyValues } from "lit";
 import { LitElement } from "lit";
 import type { RelatedResult } from "../data/search";
-import "./ha-check-list-item";
 import "./ha-expansion-panel";
-import "./ha-list";
 import "./ha-state-icon";
 import "./input/ha-input-search";
+import "./item/ha-list-item-option";
+import "./list/ha-list-selectable-virtualized";
 export declare class HaFilterEntities extends LitElement {
-    private _localize;
     private _states;
     private _formatters;
     private _i18n;
@@ -19,13 +18,15 @@ export declare class HaFilterEntities extends LitElement {
     private _filter?;
     private _content;
     private _panel;
+    private _list?;
     private _relatedRequestId;
+    connectedCallback(): void;
     willUpdate(properties: PropertyValues<this>): void;
+    protected updated(properties: PropertyValues<this>): void;
     protected render(): import("lit-html").TemplateResult<1>;
-    private _keyFunction;
     private _renderItem;
-    private _handleItemKeydown;
-    private _handleItemClick;
+    private _handleItemToggled;
+    private _currentEntities;
     private _expandedChanged;
     private _handleSearchChange;
     private _entities;

@@ -1,14 +1,16 @@
 import type { PropertyValues } from "lit";
 import { LitElement } from "lit";
+import "../../../components/animation/ha-fade-in";
 import "../../../components/buttons/ha-call-service-button";
 import "../../../components/ha-alert";
 import "../../../components/ha-card";
 import "../../../components/ha-dropdown";
 import "../../../components/ha-dropdown-item";
 import "../../../components/ha-icon-button";
-import "../../../components/ha-list";
-import "../../../components/ha-list-item";
-import "../../../components/ha-spinner";
+import "../../../components/item/ha-list-item-button";
+import "../../../components/list/ha-list-base";
+import "../../../components/skeleton/ha-skeleton-text";
+import type { LoggedError, SystemLogLevel } from "../../../data/system_log";
 import type { HomeAssistant } from "../../../types";
 export declare class SystemLogCard extends LitElement {
     hass: HomeAssistant;
@@ -16,6 +18,7 @@ export declare class SystemLogCard extends LitElement {
     header?: string;
     integrations?: string[];
     integrationLoggers?: string[];
+    levels?: SystemLogLevel[];
     loaded: boolean;
     private _items?;
     fetchData(): Promise<void>;
@@ -24,6 +27,7 @@ export declare class SystemLogCard extends LitElement {
     private _getFilteredItems;
     protected render(): import("lit-html").TemplateResult<1>;
     protected firstUpdated(changedProps: PropertyValues<this>): void;
+    protected updated(changedProps: PropertyValues): void;
     protected serviceCalled(ev: any): void;
     private _handleOverflowAction;
     private _downloadLogs;
@@ -33,5 +37,10 @@ export declare class SystemLogCard extends LitElement {
 declare global {
     interface HTMLElementTagNameMap {
         "system-log-card": SystemLogCard;
+    }
+    interface HASSDomEvents {
+        "system-log-items-changed": {
+            items: LoggedError[] | undefined;
+        };
     }
 }

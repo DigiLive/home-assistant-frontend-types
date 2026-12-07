@@ -10,7 +10,8 @@ export type HaListItemOptionSelectionPosition = "start" | "end";
  *
  * @summary
  * Selectable list row (role `option`). Selection state is driven by the parent
- * `ha-list-selectable`; reflects `aria-selected`. When `appearance="checkbox"`, renders
+ * `ha-list-selectable`; reflects `aria-selected`, and describes an `indeterminate` row
+ * as partly selected through `aria-description`. When `appearance="checkbox"`, renders
  * a decorative `<ha-checkbox>` (clicks on the row are handled by the listbox).
  *
  * @csspart checkbox - Wrapper around the `<ha-checkbox>` when `appearance="checkbox"`.
@@ -32,6 +33,7 @@ export declare class HaListItemOption extends HaListItemBase {
     selectionPosition: HaListItemOptionSelectionPosition;
     protected readonly defaultRole = "option";
     interactive: boolean;
+    private _localize?;
     update(changed: Map<string, unknown>): void;
     protected _renderBase(inner: TemplateResult): TemplateResult;
     private _renderRipple;

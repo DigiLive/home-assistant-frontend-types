@@ -1,7 +1,6 @@
 import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
 import type { HassDialog } from "../../../dialogs/make-dialog-manager";
-import type { HomeAssistant } from "../../../types";
 import "../../ha-adaptive-dialog";
 import "../../ha-button";
 import "../../ha-dialog-footer";
@@ -12,7 +11,10 @@ import "../../list/ha-list-base";
 import "../ha-target-picker-item-row";
 import type { TargetDetailsDialogParams } from "./show-dialog-target-details";
 declare class DialogTargetDetails extends LitElement implements HassDialog {
-    hass: HomeAssistant;
+    private _localize;
+    private _api;
+    private _states;
+    private _entities;
     private _params?;
     private _opened;
     private _entitySources?;
@@ -22,6 +24,7 @@ declare class DialogTargetDetails extends LitElement implements HassDialog {
     private _exclusionsRequest;
     private _deviceIntegrationLookup;
     showDialog(params: TargetDetailsDialogParams): void;
+    protected willUpdate(changedProperties: PropertyValues): void;
     private _resolveExclusions;
     closeDialog(): boolean;
     private _dialogClosed;

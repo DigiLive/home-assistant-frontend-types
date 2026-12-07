@@ -9,6 +9,7 @@ export declare class HaActionSelector extends LitElement {
     narrow: boolean;
     selector: ActionSelector;
     value?: Action;
+    name?: string;
     label?: string;
     disabled: boolean;
     _entityReg: EntityRegistryEntry[] | undefined;

@@ -10,6 +10,8 @@ export declare class HuiBarGaugeCardFeatureEditor extends LitElement implements 
     setConfig(config: BarGaugeCardFeatureConfig): void;
     private _schema;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
+    private _sortSegments;
+    private _colorMode;
     private _valueChanged;
     private _computeLabelCallback;
 }

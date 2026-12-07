@@ -18,6 +18,6 @@ export interface InputDateTimeMutableParams {
 export declare const stateToIsoDateString: (entityState: HassEntity) => string;
 export declare const setInputDateTimeValue: (callService: HomeAssistantApi["callService"], entityId: string, time?: string | undefined, date?: string | undefined) => void;
 export declare const fetchInputDateTime: (hass: HomeAssistant) => Promise<InputDateTime[]>;
-export declare const createInputDateTime: (hass: HomeAssistant, values: InputDateTimeMutableParams) => Promise<InputDateTime>;
+export declare const createInputDateTime: (callWS: HomeAssistantApi["callWS"], values: InputDateTimeMutableParams) => Promise<InputDateTime>;
 export declare const updateInputDateTime: (hass: HomeAssistant, id: string, updates: Partial<InputDateTimeMutableParams>) => Promise<InputDateTime>;
 export declare const deleteInputDateTime: (hass: HomeAssistant, id: string) => Promise<unknown>;

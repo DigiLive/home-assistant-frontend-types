@@ -6,7 +6,10 @@ import "./ha-dialog-header";
 import "./ha-icon-button";
 import "./ha-dialog";
 import type { DialogWidth } from "./ha-dialog";
-type DialogSheetMode = "dialog" | "bottom-sheet";
+export type DialogSheetMode = "dialog" | "bottom-sheet";
+export declare const adaptiveDialogModeContext: {
+    __context__: DialogSheetMode;
+};
 export declare const ADAPTIVE_DIALOG_MEDIA_QUERY = "(max-width: 870px), (max-height: 500px)";
 /**
  * Home Assistant adaptive dialog component
@@ -52,6 +55,7 @@ export declare const ADAPTIVE_DIALOG_MEDIA_QUERY = "(max-width: 870px), (max-hei
  * @attr {boolean} without-header - Hides the default header.
  * @attr {boolean} hide-close-button - Hides the default close button.
  * @attr {boolean} allow-mode-change - When set, the component can switch between dialog and bottom-sheet modes as the viewport changes.
+ * @prop {string} accessibleLabel - Accessible name for dialogs that put their title in a slot.
  *
  * @event opened - Fired when the dialog/sheet is shown.
  * @event closed - Fired after the dialog/sheet is hidden.
@@ -80,6 +84,7 @@ export declare class HaAdaptiveDialog extends LitElement {
     width: DialogWidth;
     preventScrimClose: boolean;
     headerTitle?: string;
+    accessibleLabel?: string;
     headerSubtitle?: string;
     headerSubtitlePosition: "above" | "below";
     allowModeChange: boolean;
@@ -103,4 +108,3 @@ declare global {
         "ha-adaptive-dialog": HaAdaptiveDialog;
     }
 }
-export {};

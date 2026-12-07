@@ -17,6 +17,7 @@ export interface EnergySolarGraphDataParams {
     computedStyles: CSSStyleDeclaration;
     /** Fallback for `energyData.end` (the component uses `endOfToday()`). */
     now: Date;
+    combineSources?: boolean;
 }
 export interface EnergySolarGraphData {
     chartData: (BarSeriesOption | LineSeriesOption)[];

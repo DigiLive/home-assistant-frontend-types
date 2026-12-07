@@ -4,6 +4,7 @@ import "./ha-switch";
 export declare const pushSupported: boolean;
 declare class HaPushNotificationsToggle extends LitElement {
     disabled: boolean;
+    accessibleLabel?: string;
     private _localize;
     private _api;
     private _pushChecked;

@@ -6,6 +6,7 @@ import type { LocalizeFunc } from "../../../../../common/translations/localize";
 import type { HomeAssistant } from "../../../../../types";
 import type { ConditionElement } from "../ha-automation-condition-row";
 export declare class HaStateCondition extends LitElement implements ConditionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: StateCondition;
     disabled: boolean;

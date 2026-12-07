@@ -3,11 +3,11 @@ import { LitElement, nothing } from "lit";
 import "../ha-button";
 import "../ha-dialog-footer";
 import "../ha-icon-button";
-import "../ha-list";
-import "../ha-list-item";
 import "../ha-sortable";
 import "../ha-svg-icon";
 import "../ha-dialog";
+import "../item/ha-list-item-base";
+import "../list/ha-list-base";
 import type { DataTableSettingsDialogParams } from "./show-dialog-data-table-settings";
 export declare class DialogDataTableSettings extends LitElement {
     private _localize;

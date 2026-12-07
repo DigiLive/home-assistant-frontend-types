@@ -1,8 +1,7 @@
 import type { PropertyValues } from "lit";
 import { LitElement } from "lit";
-import "../../../../../components/ha-check-list-item";
-import "../../../../../components/ha-list";
-import "../../../../../components/ha-switch";
+import "../../../../../components/item/ha-list-item-option";
+import "../../../../../components/list/ha-list-selectable";
 import "../../../../../components/user/ha-user-badge";
 import type { HomeAssistant } from "../../../../../types";
 import type { UserCondition } from "../../../common/validate-condition";
@@ -17,7 +16,7 @@ export declare class HaCardConditionUser extends LitElement {
     protected firstUpdated(changedProps: PropertyValues<this>): Promise<void>;
     private _fetchUsers;
     protected render(): import("lit-html").TemplateResult<1>;
-    private _handleSelected;
+    private _handleUserToggled;
     static styles: import("lit").CSSResult;
 }
 declare global {

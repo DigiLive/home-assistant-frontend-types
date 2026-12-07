@@ -6,7 +6,6 @@ import "./input/ha-input-search";
 import "./item/ha-list-item-option";
 import "./list/ha-list-selectable-virtualized";
 export declare class HaFilterDevices extends LitElement {
-    private _localize;
     private _devicesReg;
     private _i18n;
     private _api;
@@ -20,7 +19,9 @@ export declare class HaFilterDevices extends LitElement {
     private _content;
     private _panel;
     private _relatedRequestId;
+    connectedCallback(): void;
     willUpdate(properties: PropertyValues<this>): void;
+    protected updated(properties: PropertyValues<this>): void;
     protected render(): import("lit-html").TemplateResult<1>;
     private _renderItem;
     private _handleAdded;

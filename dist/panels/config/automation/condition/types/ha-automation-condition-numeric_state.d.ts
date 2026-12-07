@@ -5,6 +5,7 @@ import "../../../../../components/ha-form/ha-form";
 import type { NumericStateCondition } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 export default class HaNumericStateCondition extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: NumericStateCondition;
     disabled: boolean;

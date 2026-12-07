@@ -3,6 +3,7 @@ import "../../../../../components/ha-form/ha-form";
 import type { NumericStateTrigger } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 export declare class HaNumericStateTrigger extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     trigger: NumericStateTrigger;
     disabled: boolean;

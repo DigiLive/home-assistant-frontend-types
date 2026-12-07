@@ -1,4 +1,5 @@
 import { LitElement, nothing } from "lit";
+import "../../../components/ha-control-slider";
 import type { HomeAssistant } from "../../../types";
 import type { LovelaceCardFeature } from "../types";
 import type { CoverTiltPositionCardFeatureConfig, LovelaceCardFeatureContext } from "./types";

@@ -63,9 +63,12 @@ export declare class HaStatisticPicker extends LitElement {
     excludeStatistics?: string[];
     hideClearIcon: boolean;
     private _picker?;
+    private _loadFailed;
+    private _statisticIdsRequest;
     canEdit?: boolean;
     willUpdate(changedProps: PropertyValues<this>): void;
     private _getStatisticIds;
+    private _retryGetStatisticIds;
     private _getItems;
     private _getAdditionalItems;
     private _getStatisticsItems;

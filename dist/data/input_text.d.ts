@@ -1,4 +1,4 @@
-import type { HomeAssistant } from "../types";
+import type { HomeAssistant, HomeAssistantApi } from "../types";
 export interface InputText {
     id: string;
     name: string;
@@ -21,6 +21,6 @@ export interface InputTextMutableParams {
 }
 export declare const setValue: (callService: HomeAssistant["callService"], entity: string, value: string) => Promise<import("../types").ServiceCallResponse<any>>;
 export declare const fetchInputText: (hass: HomeAssistant) => Promise<InputText[]>;
-export declare const createInputText: (hass: HomeAssistant, values: InputTextMutableParams) => Promise<InputText>;
+export declare const createInputText: (callWS: HomeAssistantApi["callWS"], values: InputTextMutableParams) => Promise<InputText>;
 export declare const updateInputText: (hass: HomeAssistant, id: string, updates: Partial<InputTextMutableParams>) => Promise<InputText>;
 export declare const deleteInputText: (hass: HomeAssistant, id: string) => Promise<unknown>;

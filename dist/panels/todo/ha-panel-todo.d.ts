@@ -5,11 +5,11 @@ import "../../components/ha-button";
 import "../../components/ha-dropdown";
 import "../../components/ha-dropdown-item";
 import "../../components/ha-icon-button";
-import "../../components/ha-list";
-import "../../components/ha-list-item";
 import "../../components/ha-state-icon";
 import "../../components/ha-svg-icon";
 import "../../components/ha-two-pane-top-app-bar-fixed";
+import "../../components/item/ha-list-item-button";
+import "../../components/list/ha-list-base";
 import type { HomeAssistant } from "../../types";
 import "../lovelace/cards/hui-card";
 declare class PanelTodo extends LitElement {
@@ -35,6 +35,7 @@ declare class PanelTodo extends LitElement {
     private _addItem;
     private _handleDropdownSelect;
     private _setEntityId;
+    private _setEntityIdFromRow;
     static get styles(): CSSResultGroup;
 }
 declare global {

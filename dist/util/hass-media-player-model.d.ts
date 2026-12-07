@@ -1,10 +1,10 @@
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { HomeAssistant } from "../types";
 export default class MediaPlayerEntity {
-    hass: Pick<HomeAssistant, "callService">;
     stateObj: HassEntity;
+    private _callService;
     private _attr;
-    constructor(hass: Pick<HomeAssistant, "callService">, stateObj: HassEntity);
+    constructor(callService: HomeAssistant["callService"], stateObj: HassEntity);
     get isOff(): boolean;
     get isIdle(): boolean;
     get isMuted(): any;

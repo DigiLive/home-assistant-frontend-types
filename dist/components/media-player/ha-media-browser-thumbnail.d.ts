@@ -8,6 +8,9 @@ export declare class HaMediaBrowserThumbnail extends LitElement {
     private _resolvedUrl?;
     private _small;
     private _brand;
+    private _abortController?;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
     protected willUpdate(changedProps: PropertyValues): void;
     private _resolve;
     private _probeSize;

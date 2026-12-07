@@ -3,6 +3,7 @@ import type { TemplateCondition } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import "../../../../../components/ha-form/ha-form";
 export declare class HaTemplateCondition extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: TemplateCondition;
     disabled: boolean;

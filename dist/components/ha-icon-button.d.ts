@@ -7,6 +7,7 @@ export declare class HaIconButton extends LitElement {
     path?: string;
     label?: string;
     ariaHasPopup: "false" | "true" | "menu" | "listbox" | "tree" | "grid";
+    ariaPressed: "false" | "true" | "mixed";
     hideTitle: boolean;
     selected: boolean;
     href?: string;

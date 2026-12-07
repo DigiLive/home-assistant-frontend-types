@@ -1,11 +1,10 @@
 import type { CSSResultGroup, PropertyValues } from "lit";
 import { LitElement } from "lit";
-import "./ha-check-list-item";
 import "./ha-expansion-panel";
 import "./ha-icon";
 import "./ha-icon-button";
-import "./ha-label";
-import "./ha-list";
+import "./item/ha-list-item-option";
+import "./list/ha-list-selectable";
 import "./voice-assistant-brand-icon";
 export declare class HaFilterVoiceAssistants extends LitElement {
     private _localize;
@@ -18,7 +17,7 @@ export declare class HaFilterVoiceAssistants extends LitElement {
     protected render(): import("lit-html").TemplateResult<1>;
     protected firstUpdated(changedProps: PropertyValues<this>): void;
     private _expandedChanged;
-    private _assistantsSelected;
+    private _handleItemToggled;
     private _clearFilter;
     static get styles(): CSSResultGroup;
 }

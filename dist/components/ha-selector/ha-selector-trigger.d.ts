@@ -8,6 +8,7 @@ export declare class HaTriggerSelector extends LitElement {
     narrow: boolean;
     selector: TriggerSelector;
     value?: Trigger;
+    name?: string;
     label?: string;
     disabled: boolean;
     private _triggers;

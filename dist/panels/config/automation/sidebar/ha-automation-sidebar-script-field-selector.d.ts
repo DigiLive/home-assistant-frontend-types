@@ -24,7 +24,7 @@ export default class HaAutomationSidebarScriptFieldSelector extends LitElement {
     toggleYamlMode(): void;
     focusYamlEditor(): Promise<void>;
     private _handleDropdownSelect;
-    static styles: import("lit").CSSResult;
+    static styles: import("lit").CSSResult[];
 }
 declare global {
     interface HTMLElementTagNameMap {

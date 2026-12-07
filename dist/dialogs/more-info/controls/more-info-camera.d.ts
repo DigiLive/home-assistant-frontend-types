@@ -1,6 +1,6 @@
 import { LitElement, nothing, type PropertyValues } from "lit";
 import "../../../components/ha-button";
-import "../../../components/ha-camera-stream";
+import "../../../components/camera/ha-camera-player";
 import "../../../components/ha-spinner";
 import "../../../components/ha-svg-icon";
 import "../../../components/ha-tooltip";
@@ -10,6 +10,7 @@ declare class MoreInfoCamera extends LitElement {
     private _config;
     stateObj?: CameraEntity;
     private _attached;
+    private _dialogMode?;
     private _microphoneState;
     private _streamType?;
     private _supportsTwoWayAudio;
@@ -48,6 +49,11 @@ declare class MoreInfoCamera extends LitElement {
 declare global {
     interface HTMLElementTagNameMap {
         "more-info-camera": MoreInfoCamera;
+    }
+    interface HASSDomEvents {
+        "camera-controls-height-changed": {
+            height?: string;
+        };
     }
 }
 export {};

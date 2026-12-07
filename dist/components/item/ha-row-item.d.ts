@@ -30,11 +30,15 @@ import { LitElement } from "lit";
  *
  * @attr {string} headline - Primary text. Overridden by the `headline` slot.
  * @attr {string} supporting-text - Secondary text. Overridden by the `supporting-text` slot.
+ * @attr {boolean} wrap-headline - Wraps the headline onto multiple lines instead of truncating it.
+ * @attr {boolean} wrap-supporting-text - Wraps the supporting text onto multiple lines instead of truncating it.
  * @attr {boolean} disabled - Dims the row and blocks pointer events.
  */
 export declare class HaRowItem extends LitElement {
     headline?: string;
     supportingText?: string;
+    wrapHeadline: boolean;
+    wrapSupportingText: boolean;
     disabled: boolean;
     protected readonly _slotController: any;
     private _hasStart;
@@ -43,6 +47,7 @@ export declare class HaRowItem extends LitElement {
     protected render(): TemplateResult;
     protected _renderBase(inner: TemplateResult): TemplateResult;
     protected _renderInner(): TemplateResult;
+    protected _renderContent(): TemplateResult;
     protected _renderStart(): TemplateResult;
     protected _renderEnd(): TemplateResult;
     protected _renderDefaultContent(): TemplateResult;

@@ -14,6 +14,7 @@ type SliderMode = "start" | "end" | "cursor";
 export declare class HaControlSlider extends LitElement {
     static shadowRootOptions: ShadowRootInit;
     locale?: FrontendLocaleData;
+    private _localize?;
     disabled: boolean;
     mode?: SliderMode;
     vertical: boolean;
@@ -46,7 +47,7 @@ export declare class HaControlSlider extends LitElement {
     private _displayedValue;
     boundedValue(value: number): number;
     protected firstUpdated(changedProperties: PropertyValues<this>): void;
-    protected updated(changedProps: PropertyValues<this>): void;
+    protected updated(changedProps: PropertyValues): void;
     connectedCallback(): void;
     disconnectedCallback(): void;
     private slider;
@@ -57,8 +58,11 @@ export declare class HaControlSlider extends LitElement {
     private _hideTooltip;
     private _handleKeyDown;
     private _tooltipTimeout?;
+    private _keyboardChanging;
     private _handleKeyUp;
+    private _endKeyboardChange;
     private _getPercentageFromEvent;
+    private _ariaValueText;
     private _formatValue;
     private _renderTooltip;
     protected render(): TemplateResult;

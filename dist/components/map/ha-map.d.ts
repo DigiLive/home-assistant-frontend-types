@@ -131,6 +131,7 @@ export declare class HaMap extends ReactiveElement {
     disconnectedCallback(): void;
     protected update(changedProps: PropertyValues): void;
     private get _darkMode();
+    private get _styleDark();
     private _resolveMapStyle;
     private _themeColors?;
     private _readThemeColors;

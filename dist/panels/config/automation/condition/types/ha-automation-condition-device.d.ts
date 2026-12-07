@@ -7,6 +7,7 @@ import type { DeviceCondition } from "../../../../../data/device/device_automati
 import type { EntityRegistryEntry } from "../../../../../data/entity/entity_registry";
 import type { HomeAssistant } from "../../../../../types";
 export declare class HaDeviceCondition extends LitElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: DeviceCondition;
     disabled: boolean;

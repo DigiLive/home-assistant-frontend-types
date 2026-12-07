@@ -1,3 +1,4 @@
+export { computeCssColor, computeCssVariableName, } from "../../common/color/compute-color";
 export { showEnterCodeDialog } from "../../dialogs/enter-code/show-enter-code-dialog";
 export { showAlertDialog, showConfirmationDialog, showPromptDialog, } from "../../dialogs/generic/show-dialog-box";
 export { importMoreInfoControl } from "../../dialogs/more-info/state_more_info_control";

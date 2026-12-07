@@ -47,6 +47,8 @@ export declare const FOCUS_TARGET: unique symbol;
  * dialog is open.
  */
 export declare const getTopOpenDialogTag: () => string | undefined;
+/** The params the dialog with this tag was shown with, while it is open. */
+export declare const getOpenDialogParams: <T>(dialogTag: string) => T | undefined;
 /**
  * Shows a dialog element, lazy-loading it if needed, and optionally integrates
  * dialog open/close behavior with browser history.

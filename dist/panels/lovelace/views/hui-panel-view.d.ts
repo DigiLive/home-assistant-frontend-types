@@ -1,17 +1,17 @@
 import type { PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import "../../../components/ha-alert";
 import "../../../components/ha-button";
 import type { LovelaceViewElement } from "../../../data/lovelace";
 import type { LovelaceViewConfig } from "../../../data/lovelace/config/view";
 import type { HomeAssistant } from "../../../types";
 import type { HuiCard } from "../cards/hui-card";
-import type { LovelacePath } from "../editor/lovelace-path";
 import type { Lovelace } from "../types";
 export declare class PanelView extends LitElement implements LovelaceViewElement {
     hass: HomeAssistant;
     lovelace?: Lovelace;
-    path?: LovelacePath;
+    path?: ConfigPath;
     isStrategy: boolean;
     cards: HuiCard[];
     private _card?;

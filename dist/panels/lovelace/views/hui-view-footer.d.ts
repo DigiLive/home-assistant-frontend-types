@@ -1,18 +1,18 @@
 import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import "../../../components/ha-ripple";
 import "../../../components/ha-svg-icon";
 import { type LovelaceViewFooterConfig } from "../../../data/lovelace/config/view";
 import type { HomeAssistant } from "../../../types";
 import type { HuiCard } from "../cards/hui-card";
-import type { LovelacePath } from "../editor/lovelace-path";
 import type { Lovelace } from "../types";
 export declare class HuiViewFooter extends LitElement {
     hass: HomeAssistant;
     lovelace: Lovelace;
     card?: HuiCard;
     config?: LovelaceViewFooterConfig;
-    path: LovelacePath;
+    path: ConfigPath;
     connectedCallback(): void;
     willUpdate(changedProperties: PropertyValues<this>): void;
     disconnectedCallback(): void;

@@ -1,9 +1,9 @@
 import type { CSSResultGroup, PropertyValues } from "lit";
 import { LitElement } from "lit";
-import "./ha-check-list-item";
 import "./ha-expansion-panel";
 import "./ha-icon-button";
-import "./ha-list";
+import "./item/ha-list-item-option";
+import "./list/ha-list-selectable";
 export declare class HaFilterBlueprints extends LitElement {
     private _localize;
     private _api;
@@ -15,11 +15,12 @@ export declare class HaFilterBlueprints extends LitElement {
     private _content;
     private _panel;
     private _relatedRequestId;
+    connectedCallback(): void;
     willUpdate(properties: PropertyValues<this>): void;
     protected render(): import("lit-html").TemplateResult<1>;
     protected firstUpdated(): Promise<void>;
     private _expandedChanged;
-    private _blueprintsSelected;
+    private _handleItemToggled;
     private _findRelated;
     private _clearFilter;
     static get styles(): CSSResultGroup;

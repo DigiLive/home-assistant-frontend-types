@@ -1,5 +1,6 @@
 import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
+import type { ConfigPath } from "../../../common/util/config-path";
 import "../../../components/ha-ripple";
 import "../../../components/ha-sortable";
 import "../../../components/ha-svg-icon";
@@ -8,7 +9,6 @@ import type { HomeAssistant } from "../../../types";
 import type { HuiBadge } from "../badges/hui-badge";
 import "../badges/hui-view-badges";
 import type { HuiCard } from "../cards/hui-card";
-import type { LovelacePath } from "../editor/lovelace-path";
 import type { Lovelace } from "../types";
 export declare const DEFAULT_VIEW_HEADER_LAYOUT = "center";
 export declare const DEFAULT_VIEW_HEADER_BADGES_POSITION = "bottom";
@@ -19,7 +19,7 @@ export declare class HuiViewHeader extends LitElement {
     card?: HuiCard;
     badges: HuiBadge[];
     config?: LovelaceViewHeaderConfig;
-    path: LovelacePath;
+    path: ConfigPath;
     private _checkHidden;
     private _badgeVisibilityChanged;
     private _dragScrollController;

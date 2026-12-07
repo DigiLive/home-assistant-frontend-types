@@ -32,7 +32,15 @@ export declare const updateCanNotInstall: (entity: UpdateEntity, showSkipped?: b
 export declare const latestVersionIsSkipped: (entity: UpdateEntity) => boolean;
 export declare const updateButtonIsDisabled: (entity: UpdateEntity) => boolean;
 export declare const updateIsInstalling: (entity: UpdateEntity) => boolean;
-export declare const updateReleaseNotes: (hass: Pick<HomeAssistant, "callWS">, entityId: string) => Promise<string>;
+export interface UpdateReleaseNotesMessage {
+    severity: "info" | "warning" | "error";
+    message: string;
+}
+export interface UpdateReleaseNotes {
+    release_notes: string | null;
+    messages: UpdateReleaseNotesMessage[];
+}
+export declare const updateReleaseNotes: (hass: Pick<HomeAssistant, "callWS">, entityId: string, language: string) => Promise<UpdateReleaseNotes>;
 export declare const isSystemUpdate: (entity: UpdateEntity) => boolean;
 export declare const filterUpdateEntities: (entities: HassEntities, formatEntityName: HomeAssistant["formatEntityName"], language?: string) => UpdateEntity[];
 export declare const filterUpdateEntitiesParameterized: (entities: HassEntities, formatEntityName: HomeAssistant["formatEntityName"], showSkipped?: boolean, showNotInstallable?: boolean) => UpdateEntity[];

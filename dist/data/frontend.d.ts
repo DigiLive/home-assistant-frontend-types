@@ -17,6 +17,9 @@ export interface SidebarFrontendUserData {
 export interface ESPHomeFrontendUserData {
     setupDeferred?: string[];
 }
+export interface EnergyFrontendUserData {
+    dismissed_suggestions?: string[];
+}
 export interface CoreFrontendSystemData {
     default_panel?: string;
     onboarded_version?: string;
@@ -49,6 +52,7 @@ declare global {
         core: CoreFrontendUserData;
         sidebar: SidebarFrontendUserData;
         esphome: ESPHomeFrontendUserData;
+        energy: EnergyFrontendUserData;
     }
     interface FrontendSystemData {
         core: CoreFrontendSystemData;

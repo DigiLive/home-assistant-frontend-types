@@ -1,7 +1,9 @@
 import type { CSSResultGroup, PropertyValues, TemplateResult } from "lit";
 import { LitElement } from "lit";
+import "../../../components/animation/ha-fade-in";
 import "../../../components/ha-alert";
-import "../../../components/ha-spinner";
+import "../../../components/skeleton/ha-skeleton";
+import "../../../components/skeleton/ha-skeleton-text";
 import "../../../components/ha-yaml-editor";
 import type { HaYamlEditor } from "../../../components/ha-yaml-editor";
 import type { LovelaceConfig } from "../../../data/lovelace/config/types";
@@ -58,6 +60,7 @@ export declare abstract class HuiElementEditor<T extends object = object, C = an
     private _subElementChanged;
     private _goBack;
     private _editSubElement;
+    private _renderLoading;
     protected render(): TemplateResult;
     protected updated(changedProperties: PropertyValues<this>): void;
     private _handleUIConfigChanged;

@@ -6,6 +6,7 @@ export interface HttpConfig {
     server_port?: number;
     ssl_certificate?: string;
     ssl_peer_certificate?: string;
+    ssl_peer_certificate_remote?: boolean;
     ssl_key?: string;
     cors_allowed_origins?: string[];
     use_x_forwarded_for?: boolean;

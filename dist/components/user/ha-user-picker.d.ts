@@ -13,8 +13,10 @@ declare class HaUserPicker extends LitElement {
     disabled: boolean;
     private _localize;
     private _api;
+    private _loadFailed;
     protected firstUpdated(changedProps: PropertyValues<this>): void;
     private _fetchUsers;
+    private _retryFetchUsers;
     private usersMap;
     private _valueRenderer;
     private _rowRenderer;

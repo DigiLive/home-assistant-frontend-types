@@ -10,6 +10,7 @@ export declare class HaMarqueeText extends LitElement {
     private _position;
     private _maxOffset;
     private _pauseTimeout?;
+    private get _animationFactor();
     protected firstUpdated(changedProps: PropertyValues<this>): void;
     protected updated(changedProps: PropertyValues): void;
     disconnectedCallback(): void;

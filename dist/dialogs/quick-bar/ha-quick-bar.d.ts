@@ -40,6 +40,7 @@ export declare class QuickBar extends LitElement {
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     private _getRowRenderer;
     private _renderRow;
+    private _isSearchResult;
     private _getItems;
     private _getItemsMemoized;
     private _getEntitiesMemoized;

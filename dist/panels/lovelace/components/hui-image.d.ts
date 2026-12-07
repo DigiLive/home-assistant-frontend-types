@@ -1,5 +1,6 @@
 import type { PropertyValues } from "lit";
 import { LitElement, nothing } from "lit";
+import "../../../components/camera/ha-camera-placeholder";
 import "../../../components/ha-camera-stream";
 import "../../../components/ha-spinner";
 import type { HomeAssistant } from "../../../types";
@@ -36,6 +37,8 @@ export declare class HuiImage extends LitElement {
     willUpdate(changedProps: PropertyValues): void;
     protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
     protected _shouldStartCameraUpdates(oldHass?: HomeAssistant): boolean;
+    private _cameraUnavailable;
+    private _cameraBecameAvailable;
     private _startIntersectionObserver;
     private _stopIntersectionObserver;
     private _startUpdateCameraInterval;

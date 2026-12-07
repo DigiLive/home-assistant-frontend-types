@@ -26,6 +26,7 @@ export declare class HaControlScrubber extends LitElement {
     private _snapping;
     private _trackPosition;
     private _mc?;
+    private _keyboardChanging;
     private get _range();
     valueToPercentage(value: number): number;
     normalizedValue(value: number): number;
@@ -49,6 +50,7 @@ export declare class HaControlScrubber extends LitElement {
     private get _tenPercentStep();
     private _handleKeyDown;
     private _handleKeyUp;
+    private _endKeyboardChange;
     private _formatValue;
     protected render(): TemplateResult;
     static styles: import("lit").CSSResult;

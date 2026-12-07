@@ -1,5 +1,5 @@
 import Button from "@home-assistant/webawesome/dist/components/button/button";
-import { type CSSResultGroup } from "lit";
+import { type CSSResultGroup, type PropertyValues } from "lit";
 export type Appearance = "accent" | "filled" | "outlined" | "plain";
 /**
  * Home Assistant button component
@@ -29,9 +29,12 @@ export type Appearance = "accent" | "filled" | "outlined" | "plain";
  * @attr {("accent"|"filled"|"outlined"|"plain")} appearance - Sets the button appearance.
  * @attr {boolean} loading - shows a loading indicator instead of the buttons label and disable buttons click.
  * @attr {boolean} disabled - Disables the button and prevents user interaction.
+ * @attr {("true"|"false")} aria-pressed - Makes the button a toggle button and sets its pressed state, propagated to the underlying `<button>` element.
  */
 export declare class HaButton extends Button {
     variant: "brand" | "neutral" | "success" | "warning" | "danger";
+    ariaPressed: string | null;
+    protected updated(changedProperties: PropertyValues<this>): void;
     static get styles(): CSSResultGroup;
 }
 declare global {

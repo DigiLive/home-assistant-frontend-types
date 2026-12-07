@@ -77,6 +77,11 @@ export interface ColorRGBSelector {
 export interface ColorTempSelector {
     color_temp: {
         unit?: "kelvin" | "mired";
+        /**
+         * Slider bounds. For `unit: "kelvin"` these apply only when no entity in
+         * the selector context `filter_entity` reports `min_color_temp_kelvin`
+         * and `max_color_temp_kelvin`.
+         */
         min?: number;
         max?: number;
         min_mireds?: number;
@@ -171,6 +176,7 @@ export interface EntitySelectorFilter {
     device_class?: string | readonly string[];
     supported_features?: number | [number];
     unit_of_measurement?: string | readonly string[];
+    capabilities?: Record<string, readonly (string | readonly string[])[]>;
 }
 interface EntitySelectorEntityFilter extends EntitySelectorFilter {
     device?: DeviceSelectorFilter;
@@ -320,6 +326,7 @@ export interface ObjectSelector {
         translation_key?: string;
         fields?: Record<string, ObjectSelectorField>;
         multiple?: boolean;
+        reorder?: boolean;
     } | null;
 }
 export type PeriodKey = "today" | "yesterday" | "tomorrow" | "this_week" | "last_week" | "next_week" | "this_month" | "last_month" | "next_month" | "this_year" | "last_year" | "next_7d" | "next_30d" | "none";
@@ -357,10 +364,14 @@ export interface SelectSelector {
         box_max_columns?: number;
     } | null;
 }
+export interface DeviceClassSelectorContext {
+    filter_unit_of_measurement?: string;
+}
 export interface DeviceClassSelector {
     device_class: {
         domain: string;
         multiple?: boolean;
+        context?: DeviceClassSelectorContext;
     } | null;
 }
 export interface SelectorSelector {

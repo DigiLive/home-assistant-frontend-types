@@ -10,6 +10,8 @@ export interface EnergyGasGraphDataParams {
     computedStyles: CSSStyleDeclaration;
     /** Current time, injected so the transform is deterministic. */
     now: Date;
+    /** Sums all gas sources into one series with this name. */
+    combinedName?: string;
 }
 export interface EnergyGasGraphData {
     chartData: BarSeriesOption[];

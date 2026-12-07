@@ -5,6 +5,7 @@ import "../../../../components/ha-card";
 import "../../../../components/ha-switch";
 import "../../../../components/ha-tip";
 import "../../../../components/item/ha-list-item-base";
+import "../../../../components/item/ha-list-item-switch";
 import "../../../../components/list/ha-list-base";
 import "../../../../components/input/ha-input-copy";
 import type { CloudStatusLoggedIn } from "../../../../data/cloud";

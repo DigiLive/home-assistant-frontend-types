@@ -2,10 +2,10 @@ import type { CSSResultGroup, TemplateResult } from "lit";
 import { LitElement } from "lit";
 import "../../../../../components/ha-card";
 import "../../../../../components/ha-icon-button-next";
-import "../../../../../components/ha-list";
 import "../../../../../components/input/ha-input-search";
 import "../../../../../components/item/ha-list-item-base";
 import "../../../../../components/item/ha-list-item-option";
+import "../../../../../components/list/ha-list-base";
 import "../../../../../components/list/ha-list-selectable";
 import type { ZHADeviceEndpoint, ZHAEntityReference } from "../../../../../data/zha";
 export interface DeviceEndpointRowData {

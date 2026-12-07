@@ -11,13 +11,27 @@ export interface TriggerIdOption {
     /** Another leaf trigger has the same nonempty stored ID. */
     duplicate: boolean;
 }
+/**
+ * Whether a blueprint's substituted triggers are known. While "loading" or
+ * "failed", options keep the last triggers fetched, if any.
+ */
+export type BlueprintTriggersStatus = "loaded" | "loading" | "failed";
 /** Controller-provided options and operations for editors, sidebars, and row summaries. */
 export interface AutomationTriggerContext {
     options: TriggerIdOption[];
+    /**
+     * Left out for an automation with its own triggers. Set for a blueprint
+     * automation, whose missing IDs can only be flagged once "loaded".
+     */
+    blueprintStatus?: BlueprintTriggersStatus;
     /** True while the user is editing a `triggered_by` condition; trigger rows show their index badges only in this state. */
     showIndices: boolean;
-    /** Pass the original condition object so identical conditions remain distinguishable. */
-    select: (condition: TriggerCondition, ids: string[]) => void;
+    /**
+     * Pass the original condition object so identical conditions remain distinguishable.
+     * Return false when the condition is not one of the automation's conditions, as in
+     * a blueprint automation, whose conditions live in its inputs.
+     */
+    select: (condition: TriggerCondition, ids: string[]) => boolean;
     /** Requests confirmation before migrating duplicate IDs throughout the automation. */
     fixDuplicateIds: () => Promise<void>;
     /**
@@ -26,6 +40,8 @@ export interface AutomationTriggerContext {
      */
     updateTriggerId: (original: Trigger, updated: Trigger) => boolean;
 }
+/** Whether options list every trigger, so an ID not among them is really missing. */
+export declare const triggerOptionsResolved: (context: AutomationTriggerContext | undefined) => boolean;
 export declare const automationTriggerContext: {
     __context__: AutomationTriggerContext;
 };
@@ -47,6 +63,12 @@ export declare const getExplicitTriggerIds: (triggers: Trigger | Trigger[] | und
  * memoizes the result until the trigger-list reference changes.
  */
 export declare const getTriggerIdOptions: (triggers: Trigger | Trigger[] | undefined) => TriggerIdOption[];
+/**
+ * Build options from a blueprint's substituted triggers. The blueprint owns its
+ * triggers, so only those with a stored ID can be referenced, and triggers sharing
+ * an ID are one option: a condition on that ID matches any of them.
+ */
+export declare const getBlueprintTriggerIdOptions: (triggers: Trigger | Trigger[] | undefined) => TriggerIdOption[];
 /** Replace one leaf trigger by object identity; return the input unchanged if it is absent. */
 export declare const replaceLeafTrigger: (triggers: Trigger | Trigger[], original: Trigger, updated: Trigger) => Trigger | Trigger[];
 /** Store only selected candidate IDs, matching options to their original trigger objects. */

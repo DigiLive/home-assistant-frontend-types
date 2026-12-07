@@ -5,9 +5,8 @@ import "../../../../components/ha-icon-picker";
 import "../../../../components/ha-switch";
 import "../../../../components/input/ha-input";
 import type { Counter } from "../../../../data/counter";
-import type { HomeAssistant } from "../../../../types";
 declare class HaCounterForm extends LitElement {
-    hass: HomeAssistant;
+    private _localize;
     new: boolean;
     disabled: boolean;
     private _item?;

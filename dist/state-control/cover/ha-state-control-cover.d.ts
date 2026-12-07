@@ -1,0 +1,75 @@
+import type { PropertyValues } from "lit";
+import { LitElement, nothing } from "lit";
+import type { CoverControlMode, CoverEntity, CoverRequest } from "../../data/cover";
+export declare class HaStateControlCover extends LitElement {
+    stateObj: CoverEntity;
+    mode: CoverControlMode;
+    request?: CoverRequest;
+    private _formatters;
+    private _localize;
+    private _reducedMotion;
+    private _darkMode?;
+    private _drag?;
+    private _pointerFocus;
+    private _control?;
+    private _coverSprings;
+    private _handleSprings;
+    private _drawnPosition;
+    private _drawnMotion;
+    private _handleMotions;
+    private _wave;
+    private _frame?;
+    private _lastFrame;
+    private _keyCommitTimer?;
+    private _pointer;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    protected willUpdate(changedProps: PropertyValues<this>): void;
+    private _resetMotion;
+    private get _shape();
+    private get _isRtl();
+    private get _canSetValue();
+    private get _openCloseOnly();
+    private get _valueUnknown();
+    private get _interactive();
+    private get _valueChanging();
+    private _drawingGoal;
+    private _handleGoal;
+    private _startLoop;
+    private _tick;
+    private _nextDrawnMotion;
+    private _moveDrawnPosition;
+    private _moveSpring;
+    private _moveWave;
+    private _handleMotion;
+    private _moveHandle;
+    private _setDrag;
+    private _sendValue;
+    private _pointerValue;
+    private _onPointerDown;
+    private _startDrag;
+    private _swipeAction;
+    private _startSwipe;
+    private _onBlur;
+    private _onKeyDown;
+    private _commitKeyValue;
+    private _keyStep;
+    private _formatValue;
+    private _movingHintAngle;
+    private _valueText;
+    private _drawnTiltOpenness;
+    private _renderDefs;
+    private _renderSky;
+    private _renderTargetLine;
+    private _renderHandle;
+    private _movingHintAnchor;
+    private _renderMovingHint;
+    private _sliderAria;
+    protected render(): typeof nothing | import("lit-html").TemplateResult<1>;
+    static styles: import("lit").CSSResult[];
+}
+declare global {
+    interface HTMLElementTagNameMap {
+        "ha-state-control-cover": HaStateControlCover;
+    }
+}

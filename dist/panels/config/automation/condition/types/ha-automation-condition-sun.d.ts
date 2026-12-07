@@ -4,6 +4,7 @@ import type { SunCondition } from "../../../../../data/automation";
 import type { HomeAssistant } from "../../../../../types";
 import type { ConditionElement } from "../ha-automation-condition-row";
 export declare class HaSunCondition extends LitElement implements ConditionElement {
+    private readonly _fieldErrors;
     hass: HomeAssistant;
     condition: SunCondition;
     disabled: boolean;
@@ -11,6 +12,7 @@ export declare class HaSunCondition extends LitElement implements ConditionEleme
     connectedCallback(): void;
     static get defaultConfig(): SunCondition;
     private _schema;
+    protected willUpdate(): void;
     protected render(): import("lit-html").TemplateResult<1>;
     private _valueChanged;
     private _computeLabelCallback;

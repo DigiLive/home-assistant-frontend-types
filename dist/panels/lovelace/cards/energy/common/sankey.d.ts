@@ -25,6 +25,11 @@ export interface FindDevicesOverCapOptions {
  * node, so the smallest devices merge instead of disappearing.
  */
 export declare const findDevicesOverCap: ({ devices, maxDevices, rootNodeId, renderedIds, deviceValues, getId, getEffectiveParent, }: FindDevicesOverCapOptions) => Set<string>;
+/**
+ * Re-parent each device to its nearest ancestor that has data, so a device
+ * whose parent has no usable value is not orphaned or double-counted.
+ */
+export declare const resolveSankeyParents: (devices: DeviceConsumptionEnergyPreference[], isUsable: (device: DeviceConsumptionEnergyPreference) => boolean) => DeviceConsumptionEnergyPreference[];
 export interface BuildSankeyDeviceNodesOptions {
     devices: DeviceConsumptionEnergyPreference[];
     computedStyle: CSSStyleDeclaration;
@@ -99,3 +104,12 @@ export declare const buildSankeyLayout: (options: BuildSankeyLayoutOptions) => {
     nodes: Node[];
     links: Link[];
 };
+/** Node id and weight of one side of a split flow; non-positive weights get no share. */
+export type SankeyFlowShare = [id: string, weight: number];
+/**
+ * Split `value` across every source/target pair by their shares on both ends
+ * and add the parts to `links`, keyed by pair so repeated calls accumulate.
+ */
+export declare const addSplitSankeyLinks: (links: Map<string, Link & {
+    value: number;
+}>, value: number, sources: SankeyFlowShare[], targets: SankeyFlowShare[]) => void;
