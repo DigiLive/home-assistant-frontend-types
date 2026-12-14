@@ -26,6 +26,7 @@ declare global {
 }
 declare class DialogMatterAddDevice extends LitElement {
     hass: HomeAssistant;
+    private _dialogOpen;
     private _open;
     _pairingCode: string;
     _step: MatterAddDeviceStep;
